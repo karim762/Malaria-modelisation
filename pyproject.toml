@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malaria"
+version = "0.1.0"
+description = "Ross-Macdonald transmission model fitted to district-level malaria data from Malawi"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Karim Hecheime" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "jax>=0.4.30",
+    "numpyro>=0.15",
+    "arviz>=0.18",
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+covariates = ["requests", "geopandas", "rasterio", "shapely"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

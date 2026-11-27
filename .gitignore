@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# outputs of scripts/fetch_covariates.py that are not redistributed
+covariates/
+*.geojson
+*.tif
+
+# large intermediate results
+results/cache/

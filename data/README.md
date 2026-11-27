@@ -35,8 +35,31 @@ What we observed in the file:
 - Even after adjustment, national cases from May to December 2013 are about 40% below
   the average of the same months in 2012 and 2014, while 2013 rainfall is normal.
   2013-2014 are therefore treated as less reliable (see the main README).
-- `TOTALPOP` jumps at the 2008 and 2018 censuses (e.g. Blantyre, -9% in 2018).
+- `TOTALPOP` jumps at the 2008 and 2018 censuses (e.g. Blantyre, -9% in 2018), and is
+  inconsistent with the case counts in three districts, compared with the census
+  (`population_census.csv`): from 2018 Lilongwe counts only Lilongwe City (ratio 0.37)
+  while its cases still cover the whole district; before mid-2008 Mwanza is about twice
+  its census population (it appears to include Neno, split from it); and Mzimba is
+  13-26% low from 2005 to 2015. Rates are therefore computed with a census-based
+  denominator instead (below).
 - Districts 6 (Dedza) and 7 (Dowa) have the same population in 2005 (602,696).
+
+## `population_census.csv`
+
+Census counts of the National Statistical Office of Malawi for 2008 and 2018, the NSO
+projection for 2023, and the 1998 census, by district and city, as tabulated by
+[citypopulation.de](https://www.citypopulation.de/en/malawi/admin) (de jure figures).
+The 2008, 2018 and 2023 columns add up to the national totals (13,029,498;
+17,563,749; 19,809,511).
+
+`malaria.data.census_population` adds each city to its district (Lilongwe City,
+Blantyre City, Mzuzu City to Mzimba, Zomba City) and interpolates log-linearly
+between the census dates (8 June 2008, 3 September 2018) and the 2023 projection;
+before 2008 the 2008-2018 growth rate is extended backwards. The 1998 column is not
+used: its district figures add up to 10,020,833, not to the national 9,933,868,
+because Neno was created from Mwanza after that census. Outside the three districts
+above, the providers' population is within 10% of this denominator in 96% of
+district-months.
 
 ## `district_map.csv`
 

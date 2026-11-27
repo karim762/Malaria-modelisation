@@ -42,3 +42,18 @@ def test_to_matrix():
     ids, cases = to_matrix(panel, "cases")
     assert cases.shape == (N_DISTRICTS, N_MONTHS)
     assert list(ids) == sorted(ids)
+
+
+def test_census_population_hits_the_census_counts():
+    from malaria.data import census_population, load_census
+    census = load_census()
+    dates = pd.Series(pd.to_datetime(["2008-05-25", "2018-08-20", "2023-08-20"]))
+    for name in ["Lilongwe", "Mzimba", "Neno"]:
+        pop = census_population(dates, pd.Series([name] * 3))
+        assert np.allclose(pop, census.loc[name].to_numpy(), rtol=1e-3)
+
+
+def test_census_totals_match_national_counts():
+    raw = pd.read_csv(DATA_DIR / "population_census.csv")
+    assert raw["census_2008"].sum() == 13_029_498
+    assert raw["census_2018"].sum() == 17_563_749

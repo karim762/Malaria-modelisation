@@ -223,12 +223,11 @@ method, gives $h \le 3.1$ days for Euler and Heun and $h \le 4.35$ days for RK4.
 the runs, Euler and Heun diverge at $h = 4$; RK4 is already inaccurate there (error
 $10^{-2}$) and diverges at $h = 8$. A monthly step is therefore not an option.
 
-For the inference the model is advanced month by month with 16 RK4 steps per calendar
-month ($h \approx 1.9$ days). The maximum error on monthly log-incidence is then
-$2 \times 10^{-6}$ (8 steps: $3.2 \times 10^{-3}$), against an observation noise of
-about 0.16 on the log scale (`results/eda.json`), and the step stays well inside the
-stability interval when the sampler explores shorter incubation periods or higher
-mosquito mortality.
+With these illustrative parameters, 16 RK4 steps per calendar month ($h \approx 1.9$
+days) give a maximum error on monthly log-incidence of $2 \times 10^{-6}$ (8 steps:
+$3.2 \times 10^{-3}$). This does not hold over the whole range of plausible parameters:
+when the force of infection is large the problem becomes stiff, and the fitted model is
+integrated with an exponential method instead (`docs/inference.md`, Section 5).
 
 ## References
 

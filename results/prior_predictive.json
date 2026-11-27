@@ -1,0 +1,55 @@
+{
+  "district": "Ntcheu",
+  "lag_months": 1,
+  "n_draws": 1000,
+  "etdrk4_share_finite_and_inside_region": 1.0,
+  "rk4_share_finite_and_inside_region": 0.896,
+  "rk4_share_nan": 0.10399999999999998,
+  "etdrk4_max_log_incidence_error_vs_128_steps": {
+    "n_draws": 99,
+    "n_extinct_draws": 1,
+    "median": 1.1569431902946903e-05,
+    "q99": 0.002883308256074519,
+    "max": 0.006248783847872641
+  },
+  "reference_check_etdrk4_128_vs_rk4_256": {
+    "n_draws": 98,
+    "median": 4.7980297623873014e-08,
+    "max": 0.00011520009067589321
+  },
+  "rk4_h_times_spectral_radius_finite_draws": {
+    "median": 0.7815354895269668,
+    "q99": 3.0512709407893808,
+    "q999": 3.351930246477456,
+    "max": 3.546274993987125,
+    "share_above_2": 0.06696428571428571,
+    "share_above_2785": 0.024553571428571428
+  },
+  "observed_incidence_per_1000": [
+    8.712611022414988,
+    26.46035997807021,
+    77.40411970840839
+  ],
+  "prior_incidence_per_1000_q025_q50_q975": [
+    1.38,
+    27.75,
+    183.86
+  ],
+  "share_of_observed_months_inside_prior_95": 1.0,
+  "prior_seasonal_peak_trough_q05_q50_q95": [
+    1.55,
+    6.71,
+    43.28
+  ],
+  "prior_r0_climatological_q05_q50_q95": [
+    1.68,
+    6.3,
+    25.37
+  ],
+  "prior_r0_constant_q05_q50_q95": [
+    1.59,
+    5.62,
+    23.04
+  ],
+  "share_r0_climatological_below_1": 0.005
+}

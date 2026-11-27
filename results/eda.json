@@ -1,0 +1,258 @@
+{
+  "overview": {
+    "national_annual_incidence_per_1000": {
+      "2005": 310.9,
+      "2006": 362.7,
+      "2007": 376.2,
+      "2008": 388.9,
+      "2009": 438.7,
+      "2010": 451.1,
+      "2011": 343.3,
+      "2012": 285.6,
+      "2013": 165.8,
+      "2014": 253.1,
+      "2015": 237.5,
+      "2016": 299.5,
+      "2017": 329.2,
+      "2018": 352.0,
+      "2019": 251.1,
+      "2020": 323.4,
+      "2021": 303.9,
+      "2022": 202.9,
+      "2023": 278.3
+    },
+    "national_monthly_incidence_range": [
+      9.5,
+      49.7
+    ]
+  },
+  "seasonality": {
+    "seasonal_strength": {
+      "count": 27.0,
+      "mean": 0.64,
+      "std": 0.15,
+      "min": 0.27,
+      "25%": 0.57,
+      "50%": 0.68,
+      "75%": 0.75,
+      "max": 0.83
+    },
+    "seasonal_strength_by_district": {
+      "Balaka": 0.74,
+      "Blantyre": 0.75,
+      "Chikwawa": 0.75,
+      "Chiradzulu": 0.54,
+      "Chitipa": 0.71,
+      "Dedza": 0.72,
+      "Dowa": 0.8,
+      "Karonga": 0.27,
+      "Kasungu": 0.77,
+      "Lilongwe": 0.83,
+      "Machinga": 0.53,
+      "Mangochi": 0.61,
+      "Mchinji": 0.7,
+      "Mulanje": 0.58,
+      "Mwanza": 0.51,
+      "Mzimba": 0.83,
+      "Neno": 0.67,
+      "NkhataBay": 0.31,
+      "Nkhotakota": 0.38,
+      "Nsanje": 0.61,
+      "Ntcheu": 0.79,
+      "Ntchisi": 0.63,
+      "Phalombe": 0.63,
+      "Rumphi": 0.71,
+      "Salima": 0.57,
+      "Thyolo": 0.77,
+      "Zomba": 0.68
+    },
+    "peak_month_counts": {
+      "1": 13,
+      "3": 8,
+      "4": 2,
+      "5": 3,
+      "10": 1
+    },
+    "national_peak_trough_ratio": {
+      "2005-2011": 1.6,
+      "2012-2016": 2.36,
+      "2017-2023": 2.41
+    },
+    "districts_with_larger_amplitude_2017_2023": 26,
+    "median_ratio_2005_2011": 1.83,
+    "median_ratio_2017_2023": 3.61
+  },
+  "climate_timing": {
+    "phase_lag_counts": {
+      "rainfall": {
+        "0": 3,
+        "1": 6,
+        "2": 15,
+        "3": 2,
+        "6": 1
+      },
+      "soil wetness (surface)": {
+        "0": 13,
+        "1": 6,
+        "2": 2,
+        "6": 1,
+        "10": 2,
+        "11": 3
+      },
+      "temperature": {
+        "1": 1,
+        "2": 3,
+        "3": 12,
+        "4": 6,
+        "5": 4,
+        "7": 1
+      }
+    },
+    "ccf_band": 0.135,
+    "ccf_median_rainfall": [
+      -0.015,
+      0.046,
+      0.005,
+      -0.004,
+      -0.032,
+      -0.014,
+      0.002
+    ],
+    "ccf_n_districts_above_band_rainfall": [
+      0,
+      2,
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    "ccf_median_soil wetness (surface)": [
+      -0.008,
+      0.053,
+      -0.07,
+      0.017,
+      -0.052,
+      -0.012,
+      -0.037
+    ],
+    "ccf_n_districts_above_band_soil wetness (surface)": [
+      1,
+      5,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "ccf_median_temperature": [
+      0.047,
+      0.044,
+      0.097,
+      0.048,
+      0.035,
+      0.035,
+      0.011
+    ],
+    "ccf_n_districts_above_band_temperature": [
+      1,
+      2,
+      11,
+      1,
+      0,
+      1,
+      0
+    ],
+    "interannual_season_correlation": {
+      "rainfall": {
+        "median_r": -0.21,
+        "n_positive_significant": 0,
+        "n_negative_significant": 1
+      },
+      "soil wetness (surface)": {
+        "median_r": -0.19,
+        "n_positive_significant": 0,
+        "n_negative_significant": 3
+      },
+      "soil wetness (root zone)": {
+        "median_r": -0.12,
+        "n_positive_significant": 1,
+        "n_negative_significant": 3
+      },
+      "temperature": {
+        "median_r": 0.14,
+        "n_positive_significant": 1,
+        "n_negative_significant": 0
+      }
+    },
+    "interannual_note": "15 seasons per district (2006-2023 without 2013-2015); |r| > 0.514 is p < 0.05 two-sided"
+  },
+  "residuals": {
+    "acf_median_lags_1_6_12": [
+      0.57,
+      0.38,
+      0.24,
+      0.1,
+      0.01,
+      -0.06,
+      -0.11
+    ],
+    "pacf_median_lags_1_3": [
+      0.58,
+      0.04,
+      -0.04
+    ],
+    "spatial_exp_fit": {
+      "amplitude": 0.27,
+      "range_km": 488
+    },
+    "remainder_pc1_share": 0.24
+  },
+  "noise": {
+    "mad_log": {
+      "count": 27.0,
+      "mean": 0.161,
+      "std": 0.028,
+      "min": 0.106,
+      "25%": 0.136,
+      "50%": 0.166,
+      "75%": 0.178,
+      "max": 0.221
+    },
+    "corr_log_mean_vs_mad": -0.39,
+    "poisson_sd_at_median_count": 0.0078,
+    "share_beyond_4mad": 0.052,
+    "share_beyond_4mad_normal": 6.3e-05,
+    "share_of_extremes_that_are_low": 0.79,
+    "student_t_df": 2.0
+  },
+  "population": {
+    "provider_over_census_ratio_extremes": {
+      "Blantyre": {
+        "min": 0.99,
+        "max": 1.21
+      },
+      "Dowa": {
+        "min": 0.98,
+        "max": 1.21
+      },
+      "Lilongwe": {
+        "min": 0.37,
+        "max": 1.07
+      },
+      "Mwanza": {
+        "min": 0.84,
+        "max": 2.05
+      },
+      "Mzimba": {
+        "min": 0.74,
+        "max": 1.09
+      },
+      "Neno": {
+        "min": 0.98,
+        "max": 1.29
+      }
+    },
+    "share_district_months_within_10pct": 0.914
+  }
+}

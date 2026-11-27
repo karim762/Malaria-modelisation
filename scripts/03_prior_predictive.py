@@ -15,7 +15,7 @@ import numpy as np
 from malaria import forced as fm
 from malaria import plotting as pl
 from malaria.data import load_panel
-from malaria.inputs import delayed, district_inputs
+from malaria.inputs import district_inputs
 from malaria.priors import sample, theta
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,16 +24,17 @@ DISTRICT, LAG, N_DRAWS, N_R0, N_REF = "Ntcheu", 1, 1000, 200, 100
 
 
 def run_paths(th, inp, method="etdrk4", substeps=fm.SUBSTEPS):
-    """States at every month start and monthly incidence, for one draw."""
+    """States at every month start, monthly incidence and the cumulative
+    infections on the substep grid, for one draw."""
     u0 = fm.spin_up(th, inp.clim_days, inp.clim_z, inp.clim_temp)
 
     def body(u, x):
-        u_new, inc = fm.month_step(u, x, th, method, substeps)
-        return u_new, (u, inc)
+        u_new, w = fm.month_path(u, x, th, method, substeps)
+        return u_new, (u, w[-1] - w[0], w)
 
     zeros = jnp.zeros(len(inp.days))
-    _, (states, inc) = jax.lax.scan(body, u0, (inp.days, inp.z, inp.temp, zeros))
-    return states, inc
+    _, (states, inc, w) = jax.lax.scan(body, u0, (inp.days, inp.z, inp.temp, zeros))
+    return states, inc, w
 
 
 def spectral_radius(states, th, inp):
@@ -63,7 +64,7 @@ def main() -> None:
         return inside
 
     # classical RK4 with the same number of steps, for comparison
-    st_rk, inc_rk = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "rk4")))(th)
+    st_rk, inc_rk, _ = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "rk4")))(th)
     st_rk, inc_rk = np.asarray(st_rk), np.asarray(inc_rk)
     ok_rk = np.isfinite(inc_rk).all(axis=1) & invariant(st_rk)
     h = inp.days / fm.SUBSTEPS
@@ -72,14 +73,16 @@ def main() -> None:
                     for i in np.where(np.isfinite(inc_rk).all(axis=1))[0]])
     hz = (rad * h).max(axis=1)
 
-    states, inc = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j)))(th)
-    states, inc = np.asarray(states), np.asarray(inc)
+    states, inc, w = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j)))(th)
+    reported = jax.vmap(fm.delayed_incidence, in_axes=(0, None, 0))(
+        w, inp_j.days, jnp.asarray(draws["delay"]))
+    states, inc, reported = np.asarray(states), np.asarray(inc), np.asarray(reported)[:, 1:]
     ok = np.isfinite(inc).all(axis=1) & invariant(states)
 
     # accuracy against 128 steps per month, itself checked against RK4 with 256
     sub = jax.tree_util.tree_map(lambda v: v[:N_REF], th)
-    _, inc_ref = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "etdrk4", 128)))(sub)
-    _, inc_rk_ref = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "rk4", 256)))(sub)
+    _, inc_ref, _ = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "etdrk4", 128)))(sub)
+    _, inc_rk_ref, _ = jax.jit(jax.vmap(lambda t: run_paths(t, inp_j, "rk4", 256)))(sub)
     inc_ref, inc_rk_ref = np.asarray(inc_ref), np.asarray(inc_rk_ref)
     alive = (inc_ref > 1e-9).all(axis=1)       # draws where infection does not die out
     err = np.max(np.abs(np.log(inc[:N_REF][alive]) - np.log(inc_ref[alive])), axis=1)
@@ -87,11 +90,12 @@ def main() -> None:
     ref_check = np.max(np.abs(np.log(inc_rk_ref[rk_ok]) - np.log(inc_ref[rk_ok])), axis=1)
 
     # predictive cases
-    med = draws["rho"][:, None] * inp.pop * delayed(inc, draws["delay"][:, None], inp.days)
+    # first month dropped: the reporting delay needs the previous month
+    med = draws["rho"][:, None] * inp.pop[1:] * reported
     eps = rng.standard_t(draws["nu"][:, None], size=med.shape)
     y = med * np.exp(draws["sigma"][:, None] * eps)
-    inc_1000 = 1000 * y / inp.pop
-    obs_1000 = 1000 * inp.cases / inp.pop
+    inc_1000 = 1000 * y / inp.pop[1:]
+    obs_1000 = 1000 * inp.cases[1:] / inp.pop[1:]
     prof = inc.reshape(len(inc), -1, 12).mean(1)
     ratio = prof.max(1) / prof.min(1)
 
@@ -105,7 +109,7 @@ def main() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), constrained_layout=True,
                              width_ratios=[1.6, 1, 1])
     a, b, c = axes
-    t = inp.dates
+    t = inp.dates[1:]
     q = np.nanpercentile(inc_1000[ok], [2.5, 25, 50, 75, 97.5], axis=0)
     a.fill_between(t, q[0], q[4], color=pl.C1, alpha=0.15, lw=0, label="prior 95%")
     a.fill_between(t, q[1], q[3], color=pl.C1, alpha=0.3, lw=0, label="prior 50%")

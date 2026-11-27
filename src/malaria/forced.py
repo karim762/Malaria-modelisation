@@ -69,25 +69,33 @@ def linear_part(u, kappa_t, th: Theta):
                             jnp.array([-th.g, -th.g, 0.0])])
 
 
-def month_step(u, inputs, th: Theta, method: str = "etdrk4", substeps: int = SUBSTEPS):
-    """Advance one calendar month; returns the new state and the month's incidence."""
+def month_path(u, inputs, th: Theta, method: str = "etdrk4", substeps: int = SUBSTEPS):
+    """Advance one calendar month; returns the new state and the cumulative
+    infections W at the substeps 0, h, ..., days (length substeps + 1)."""
     days, z, temp, latent = inputs
     lam_t = th.lam * jnp.exp(th.beta * z + latent)
     kap = kappa(temp, th.D)
     h = days / substeps
     f = lambda t, v: rhs(v, lam_t, kap, th)
     lin = lambda t, v: linear_part(v, kap, th)
-    w0 = u[-1]
 
     if method == "etdrk4":
         def body(v, _):
-            return etdrk4_step(f, lin, 0.0, v, h), None
+            v = etdrk4_step(f, lin, 0.0, v, h)
+            return v, v[-1]
     else:
         def body(v, _):
-            return rk4_step(f, 0.0, v, h), None
+            v = rk4_step(f, 0.0, v, h)
+            return v, v[-1]
 
-    u_new, _ = jax.lax.scan(body, u, None, length=substeps)
-    return u_new, u_new[-1] - w0
+    u_new, w = jax.lax.scan(body, u, None, length=substeps)
+    return u_new, jnp.concatenate([u[-1:], w])
+
+
+def month_step(u, inputs, th: Theta, method: str = "etdrk4", substeps: int = SUBSTEPS):
+    """Advance one calendar month; returns the new state and the month's incidence."""
+    u_new, w = month_path(u, inputs, th, method, substeps)
+    return u_new, w[-1] - w[0]
 
 
 def simulate(th: Theta, days, z, temp, latent, u0, method: str = "etdrk4",
@@ -98,6 +106,34 @@ def simulate(th: Theta, days, z, temp, latent, u0, method: str = "etdrk4",
 
     u_end, inc = jax.lax.scan(body, u0, (days, z, temp, latent))
     return inc, u_end
+
+
+def simulate_cumulative(th: Theta, days, z, temp, latent, u0, method: str = "etdrk4",
+                        substeps: int = SUBSTEPS):
+    """Cumulative infections W on the substep grid of every month,
+    shape (n_months, substeps + 1)."""
+    def body(u, inp):
+        return month_path(u, inp, th, method, substeps)
+
+    u_end, w = jax.lax.scan(body, u0, (days, z, temp, latent))
+    return w, u_end
+
+
+def delayed_incidence(w, days, delay):
+    """Infections reported in each month when reports follow infections by
+    `delay` days: W(end_t - delay) - W(end_{t-1} - delay).
+
+    W is linearly interpolated on the substep grid (spacing days / substeps).
+    Requires delay < shortest month; the first month has no value (NaN) and
+    is left out of the likelihood.
+    """
+    substeps = w.shape[1] - 1
+    pos = (days - delay) / days * substeps          # position of end - delay
+    i = jnp.clip(jnp.floor(pos).astype(int), 0, substeps - 1)
+    frac = pos - i
+    rows = jnp.arange(w.shape[0])
+    w_at = (1 - frac) * w[rows, i] + frac * w[rows, i + 1]
+    return jnp.concatenate([jnp.array([jnp.nan]), jnp.diff(w_at)])
 
 
 def equilibrium(th: Theta, temp):
@@ -148,6 +184,15 @@ def instantaneous_r0(th: Theta, M, temp):
     kap = kappa(temp, th.D)
     P = (kap / (kap + th.g)) ** K
     return jnp.sqrt(M * th.alpha * P / (th.r * th.g))
+
+
+def effective_r(th: Theta, u, temp):
+    """Frozen-coefficient reproduction number at state u, one-generation scale:
+    R_inst * sqrt((1 - x) * S / M). The human-to-mosquito half is scaled by the
+    susceptible mosquito fraction S/M, the mosquito-to-human half by 1 - x."""
+    x, E, Y, M = u[0], u[1:1 + K], u[1 + K], u[2 + K]
+    S = M - jnp.sum(E) - Y
+    return instantaneous_r0(th, M, temp) * jnp.sqrt((1 - x) * S / M)
 
 
 def climatological_r0(th: Theta, clim_days, clim_z, clim_temp, h: float = 0.5) -> float:

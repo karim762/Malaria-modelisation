@@ -47,11 +47,3 @@ def district_inputs(panel: pd.DataFrame, name: str, lag: int = 1,
                   cases=g["cases"].to_numpy(), adjusted=g["adjusted"].to_numpy(),
                   clim_days=clim_days, clim_z=clim_z, clim_temp=clim_temp,
                   dates=g["date"].to_numpy())
-
-
-def delayed(inc: np.ndarray, delay_days, days: np.ndarray) -> np.ndarray:
-    """Cases appear `delay` days after infection: a fraction delay/days of each
-    month's infections is reported in the next month (requires delay < 28)."""
-    q = np.clip(delay_days / days, 0.0, 1.0)
-    prev = np.concatenate([inc[..., :1], inc[..., :-1]], axis=-1)
-    return (1 - q) * inc + q * prev

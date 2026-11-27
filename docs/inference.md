@@ -43,12 +43,25 @@ temperature where mosquitoes rest.
 
 ## 2. Model for the observations
 
-Monthly new infections per human $I_t$ come from the counter $W$ of the model. Cases
-appear after the intrinsic incubation and the time to seek care, $d$ days; a fraction
-$q_t = d / \text{days}_{t-1}$ of a month's infections is reported the following month:
+Monthly new infections per human come from the cumulative counter $W$ of the model.
+Cases are reported $d$ days after infection (intrinsic incubation plus time to seek
+care), so the infections reported in month $t$, which ends at time $e_t$, are
 
 ```math
-\tilde I_t = (1 - q_t)\, I_t + q_t\, I_{t-1}, \qquad m_t = \rho\, N_t\, \tilde I_t ,
+\tilde I_t = W(e_t - d) - W(e_{t-1} - d) ,
+```
+
+with $W$ interpolated linearly on the integration grid (32 steps per month; against 512
+steps the relative difference is below $2 \times 10^{-3}$, `tests/test_forced.py`). This
+needs $d$ shorter than a month, which the prior ensures, and leaves the first month
+without a value; it is dropped from the likelihood. Assuming instead that infections
+are spread evenly within each month gives
+$\tilde I_t = (1 - d/L_t) I_t + (d/L_{t-1}) I_{t-1}$ with $L_t$ the month length; with
+emergence changing from month to month this approximation differed from the exact
+expression by up to 54% in a test, so it is not used. The location of the observations is
+
+```math
+m_t = \rho\, N_t\, \tilde I_t ,
 ```
 
 with $N_t$ the census-based population and $\rho$ the fraction of infections that
@@ -56,15 +69,25 @@ become reported confirmed cases. What $m_t$ means depends on the likelihood:
 
 | likelihood | model | meaning of $m_t$ |
 |---|---|---|
-| Student-$t$ on the log scale | $\log y_t = \log m_t + \sigma \varepsilon_t$, $\varepsilon_t \sim t_\nu$ | median of $y_t$; $\mathbb E[y_t] = +\infty$ for every $\nu$ |
+| Student-$t$ on the log scale | $\log y_t = \log m_t + \sigma \varepsilon_t$, $\varepsilon_t \sim t_\nu$, $\nu > 1$ | median of $y_t$; $\mathbb E[y_t] = +\infty$ for every $\nu$ |
 | contaminated log-normal | $\log y_t \sim (1-\pi)\,\mathcal N(\log m_t, \sigma^2) + \pi\, \mathcal N(\log m_t - \delta, \tau^2)$ | median of the main component; all moments finite |
 | negative binomial | $y_t \sim \mathrm{NB}(\text{mean } m_t, \phi)$ | mean of $y_t$ |
 
-The first two treat the non-integer values of 2013-2014 without rounding them, and the
-second describes reporting drops (79% of the extreme residuals are drops,
-`results/eda.json`) with a frequency $\pi$ and a size $\delta$. Forecasts are reported as
-medians and quantiles and scored with the CRPS computed from samples, which is defined
-for all three. The comparison between them is part of the fitting step.
+The first two model $\log y_t$ and accept the non-integer values of 2013-2014 as they
+are; the second also describes reporting drops (79% of the extreme residuals are drops,
+`results/eda.json`) by a frequency $\pi$ and a size $\delta$. The negative binomial is a
+distribution on integers: it is fitted without the non-integer months (for Ntcheu,
+the 24 months of 2013-2014), and its comparison with the other two uses the months that
+all three share.
+
+**Comparing the three.** On the original scale the Student model has no finite mean, so
+its CRPS, $\mathbb E|Y - y| - \tfrac12 \mathbb E|Y - Y'|$, is infinite, and any estimate
+from samples is meaningless. Comparisons are therefore made on $\log(1 + Y)$, where all
+three predictive distributions have a finite first moment provided $\nu > 1$ (hence the
+truncation of the prior on $\nu$). Their log predictive densities are not directly
+comparable either, since two are densities of $\log y$ and one is a probability mass
+on integers; PSIS-LOO is used only between the two continuous models, and the CRPS on
+$\log(1 + Y)$ for all three.
 
 ## 3. What the data can identify
 
@@ -115,7 +138,7 @@ the district's mean temperature and mean rainfall; $\lambda$ is then determined.
 | $\rho$ | $\operatorname{logit}\rho \sim \mathcal N(\operatorname{logit} 0.2, 1)$ | 0.20 [0.03, 0.65] | weakly informative |
 | $d$ (infection to report, days) | $\mathcal N(14, 3)$ on $[5, 25]$ | | *P. falciparum* incubation 9-14 days, plus care seeking |
 | $\sigma$ | half-normal(0.3) | | robust sd of log residuals 0.16 (`results/eda.json`) |
-| $\nu$ | Gamma(2, rate 0.1) | | Juárez and Steel (2010) |
+| $\nu$ | Gamma(2, rate 0.1) truncated to $\nu > 1$ | | Juárez and Steel (2010); $\nu > 1$ keeps $\log(1+Y)$ integrable (Section 2) |
 
 $b$ does not appear: it is absorbed into $\lambda$ (Section 3).
 
@@ -124,10 +147,11 @@ $b$ does not appear: it is absorbed into $\lambda$ (Section 3).
 The stiffness found in `docs/model.md` depends on the parameters. When the force of
 infection on humans $\tilde Y$ is large, $x$ relaxes at rate $\tilde Y + r$, and the
 explicit step limit $h < 2.785 / (\tilde Y + r)$ collapses. Over 1,000 prior draws for
-Ntcheu, classical RK4 with 32 steps per month returns non-finite values for 10.4% of
-them (with 16 steps: 18.7%). Among the finite runs, $h$ times the spectral radius of the
-Jacobian exceeds the RK4 limit 2.785 in 2.5% of draws (99th percentile 3.05), so those
-runs are inaccurate even when they stay finite.
+Ntcheu, classical RK4 with 32 steps per month returns non-finite values for
+10.2% of them (with 16 steps, in an earlier run: 18.7%). Among the
+finite runs, $h$ times the spectral radius of the Jacobian exceeds the RK4 limit 2.785 in
+1.9% of draws (99th percentile 3.14), so those runs are
+inaccurate even when they stay finite.
 
 The model is therefore integrated with ETDRK4 (Cox and Matthews, 2002). Writing
 $\dot u = L u + N(u)$ with $L$ the diagonal
@@ -141,16 +165,17 @@ $10^{-12}$.
 
 Over the same 1,000 draws, ETDRK4 with 32 steps per month keeps every trajectory finite
 and inside the biological region. Its error on monthly log-incidence, against 128 steps
-per month, over 99 draws (one more draw dies out and is excluded), has median
-1.2e-05, 99th percentile 2.9e-03 and maximum 6.2e-03, below 4% of
+per month, over 99 draws (1 more die out and are excluded), has median
+1.4e-05, 99th percentile 3.6e-03 and maximum 6.2e-03, below 4% of
 the observation noise (0.16). The 128-step reference agrees with RK4 at 256 steps per
-month to 5e-08 in median (98 draws where that RK4 is stable).
-The accuracy will be checked again on the posterior draws.
+month to 6e-08 in median (97 draws where that RK4 is stable).
+The accuracy of trajectories and of gradients will be checked again on the posterior
+draws (Section 9).
 
 ## 6. Local identifiability before fitting
 
 The 20 prior draws whose median cases are closest to the data (root mean square error
-on the log scale 0.52-0.57; the model
+on the log scale 0.51-0.57; the model
 has no latent term yet) are used as points where the data are roughly reproduced. At
 each, $J = \partial \log m_t / \partial \phi$ in the sampler coordinates gives the
 Fisher information $J^\top J / \sigma^2$ ($\sigma = 0.16$), and adding the prior
@@ -160,18 +185,20 @@ $1 - \mathrm{var}_{\text{post}} / \mathrm{var}_{\text{prior}}$, median over the
 
 | $\log\alpha$ | $\log R_{\text{ref}}$ | $\log g$ | $\log r$ | $\log D$ | $\beta$ | $\operatorname{logit}\rho$ | $\log d$ |
 |---|---|---|---|---|---|---|---|
-| 0.09 [0.01, 0.27] | 0.91 [0.72, 0.99] | 0.93 [0.46, 0.98] | 0.57 [0.28, 0.91] | 0.19 [0.02, 0.41] | 0.92 [0.40, 1.00] | 0.88 [0.74, 0.98] | 0.60 [0.27, 0.85] |
+| 0.09 [0.00, 0.26] | 0.90 [0.77, 0.99] | 0.92 [0.59, 0.98] | 0.53 [0.31, 0.89] | 0.15 [0.02, 0.38] | 0.92 [0.49, 1.00] | 0.88 [0.80, 0.98] | 0.65 [0.09, 0.89] |
 
-The singular values of $J$ span a factor 545 (median
-condition number); the weakest direction is almost pure $\log\alpha$. So, locally:
-$\alpha = ac$ is left to its prior, the degree-days $D$ are only weakly informed, and
-$R_{\text{ref}}$, $g$, $\beta$ and $\rho$ are expected to be well determined.
+The singular values of $J$ span a factor 513 (median
+condition number). At the best-fitting point the weakest direction combines
+$\log\alpha$ and $\log R_{\text{ref}}$ (loadings 0.77 and
+0.63, same sign). So, locally: $\alpha = ac$ is left to its prior, the
+degree-days $D$ are only weakly informed, and $R_{\text{ref}}$, $g$, $\beta$ and $\rho$
+are expected to be well determined, although $R_{\text{ref}}$ is partly traded against
+$\alpha$.
 
 These are local, Gaussian statements at points that do not fit the data well. They say
 which directions carry information near those points, not that the posterior is
 unimodal: the seasonal amplitude is not monotone in $R_0$ (`docs/model.md`, Section 7),
-so two separate regions could fit. Simulation-based calibration and the posterior itself
-will check this.
+so two separate regions could fit. Section 9 lists what is still needed.
 
 ## 7. Reproduction numbers when the forcing is not periodic
 
@@ -186,21 +213,28 @@ for it. Three quantities are kept apart:
 - **instantaneous $R(t)$**: the constant-coefficient $R_0$ evaluated with the current
   $M(t)$ and temperature (`forced.instantaneous_r0`). It is descriptive only: values
   above or below 1 in a given month say nothing about persistence;
-- **effective reproduction number**: the same with the susceptible fraction $1 - x$,
-  which describes the current state of the epidemic rather than the potential for
-  transmission.
+- **effective reproduction number** at frozen coefficients, one-generation scale:
+
+  ```math
+  R_{\text{eff}}(t) = R_{\text{inst}}(t)\, \sqrt{(1 - x(t))\, \frac{S(t)}{M(t)}} ,
+  ```
+
+  since the human-to-mosquito half of the cycle only reaches susceptible mosquitoes
+  and the mosquito-to-human half only uninfected humans (`forced.effective_r`). It
+  equals 1 exactly at the endemic equilibrium, which the tests check. It describes the
+  current state of transmission, not the potential for it.
 
 ## 8. Prior predictive check
 
 1,000 draws from the priors, simulated with the observed rainfall and temperature of
-Ntcheu (rainfall lagged by one month), with Student-$t$ noise
-(`figures/prior_predictive.png`, `results/prior_predictive.json`):
+Ntcheu (rainfall lagged by one month), with Student-$t$ noise; the first month is
+dropped (Section 2) (`figures/prior_predictive.png`, `results/prior_predictive.json`):
 
-- monthly cases per 1,000: prior 95% interval [1.38, 183.86], median 27.75;
+- monthly cases per 1,000: prior 95% interval [1.13, 184.6], median 27.71;
   observed range [8.7, 77.4]. Every observed month lies inside the
   prior 95% band, which is wide but not absurd;
 - seasonal peak-to-trough ratio of incidence: prior 90% interval
-  [1.55, 43.28], median 6.71;
+  [1.63, 44.87], median 6.61;
 - induced prior on the climatological $R_0$ (one-generation scale, 200 draws): median
   6.3, 90% interval [1.68, 25.37]; 0.5% below 1.
   The constant-input value gives [1.59, 23.04], close but not equal.
@@ -208,6 +242,26 @@ Ntcheu (rainfall lagged by one month), with Student-$t$ noise
 A small fraction of draws with $\nu$ close to 1 produce extreme values; this is the
 Student-$t$ prior on $\nu$ doing what it allows, and one reason to compare it with the
 contaminated log-normal.
+
+## 9. What these checks do not establish
+
+Before any conclusion is drawn from the posterior, in particular about the probability
+that $R_0$ falls below 1 under an intervention, the following are still required and are
+done in the fitting step:
+
+- **gradients**: NUTS follows the gradient of the log-posterior obtained by automatic
+  differentiation through ETDRK4. Accurate trajectories do not guarantee accurate
+  gradients, so the gradients with 32 steps are compared with those with 128 steps and
+  with finite differences, over prior and posterior draws;
+- **identifiability with the latent process**: the analysis of Section 6 has no latent
+  term. An AR(1) term on emergence can absorb part of the seasonal and interannual
+  signal that currently informs $R_{\text{ref}}$, so the analysis is repeated with it;
+- **multimodality**: simulation-based calibration checks that the inference procedure
+  is calibrated on data simulated from the model; it neither proves identifiability nor
+  rules out several modes. Chains are therefore started from dispersed points, and
+  profile likelihoods are computed for $R_{\text{ref}}$ and $\rho$;
+- **prior sensitivity**: the prior on $R_{\text{ref}}$ spans two orders of magnitude;
+  posterior conclusions about the threshold are re-examined under alternative priors.
 
 ## References
 

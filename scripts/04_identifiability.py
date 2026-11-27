@@ -44,10 +44,9 @@ def make_log_mu(inp, temp_ref):
         lam = R_ref * r * g ** 2 / (alpha * P)
         th = fm.Theta(alpha=alpha, lam=lam, g=g, r=r, D=D, beta=beta)
         u0 = fm.spin_up(th, *clim)
-        inc, _ = fm.simulate(th, days, z, temp, jnp.zeros_like(days), u0)
-        q = jnp.clip(delay / days, 0.0, 1.0)
-        prev = jnp.concatenate([inc[:1], inc[:-1]])
-        return jnp.log(rho * pop * ((1 - q) * inc + q * prev))
+        w, _ = fm.simulate_cumulative(th, days, z, temp, jnp.zeros_like(days), u0)
+        reported = fm.delayed_incidence(w, days, delay)[1:]
+        return jnp.log(rho * pop[1:] * reported)
 
     return log_mu
 
@@ -62,7 +61,7 @@ def main() -> None:
     log_mu = jax.jit(make_log_mu(inp, temp_ref))
     batch = jax.jit(jax.vmap(make_log_mu(inp, temp_ref)))
     lm = np.asarray(batch(jnp.asarray(phi)))
-    y = np.log(inp.cases)
+    y = np.log(inp.cases[1:])
     rmse = np.sqrt(np.nanmean((lm - y) ** 2, axis=1))
     rmse[~np.isfinite(rmse)] = np.inf
     best = np.argsort(rmse)[:N_BEST]

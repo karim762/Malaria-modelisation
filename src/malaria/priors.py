@@ -50,17 +50,20 @@ PRIORS = {
     "sigma": (stats.halfnorm(scale=0.3),
               "scale of log-scale observation noise",
               "weakly informative; robust sd of log residuals is 0.16 (results/eda.json)"),
-    "nu": (stats.gamma(a=2.0, scale=10.0),
-           "Student-t degrees of freedom",
-           "Juarez and Steel 2010"),
+    "nu": (stats.truncnorm(a=0, b=1),  # placeholder, sampled below
+           "Student-t degrees of freedom, nu > 1 (finite mean of log(1 + Y))",
+           "Gamma(2, rate 0.1) of Juarez and Steel 2010, truncated to nu > 1"),
 }
 
 
 def sample(n: int, temp_ref: float, rng: np.random.Generator) -> dict:
     """Draw n parameter sets; returns named arrays including the derived ones."""
     out = {}
-    for name in ("a", "g", "inv_r", "D", "R_ref", "beta", "delay", "sigma", "nu"):
+    for name in ("a", "g", "inv_r", "D", "R_ref", "beta", "delay", "sigma"):
         out[name] = PRIORS[name][0].rvs(size=n, random_state=rng)
+    nu_dist = stats.gamma(a=2.0, scale=10.0)
+    u = rng.uniform(nu_dist.cdf(1.0), 1.0, size=n)
+    out["nu"] = nu_dist.ppf(u)
     c = PRIORS["c"][0].rvs(size=4 * n, random_state=rng)
     out["c"] = c[c <= 1][:n]
     out["rho"] = special.expit(rng.normal(special.logit(0.2), 1.0, size=n))

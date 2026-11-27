@@ -73,3 +73,27 @@ def test_etdrk4_order_and_stiff_stability():
         u_etd = etdrk4_step(fs, ls, i * 0.1, u_etd, 0.1)
         u_rk = rk4_step(fs, i * 0.1, u_rk, 0.1)
     assert abs(float(u_etd[0])) < 0.01 and abs(float(u_rk[0])) > 1e10
+
+
+def test_effective_r_is_one_at_the_endemic_equilibrium():
+    for temp in (20.0, 24.0, 28.0):
+        u = fm.equilibrium(TH, temp)
+        assert np.isclose(float(fm.effective_r(TH, u, temp)), 1.0, atol=1e-12)
+
+
+def test_delayed_incidence():
+    rng = np.random.default_rng(0)
+    days = jnp.asarray(np.tile([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], 2) * 1.0)
+    z = jnp.asarray(rng.normal(0, 1, 24))
+    temp = jnp.full(24, 24.0)
+    u0 = fm.equilibrium(TH, 24.0)
+    w, _ = fm.simulate_cumulative(TH, days, z, temp, jnp.zeros(24), u0)
+    inc, _ = fm.simulate(TH, days, z, temp, jnp.zeros(24), u0)
+    # no delay: the monthly increments of W
+    assert np.allclose(np.asarray(fm.delayed_incidence(w, days, 0.0))[1:],
+                       np.asarray(inc)[1:], rtol=1e-12)
+    # 14 days: linear interpolation on the 32-step grid against 512 steps
+    w_fine, _ = fm.simulate_cumulative(TH, days, z, temp, jnp.zeros(24), u0, substeps=512)
+    d32 = np.asarray(fm.delayed_incidence(w, days, 14.0))[1:]
+    d512 = np.asarray(fm.delayed_incidence(w_fine, days, 14.0))[1:]
+    assert np.max(np.abs(d32 / d512 - 1)) < 2e-3

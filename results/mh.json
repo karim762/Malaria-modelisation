@@ -1,0 +1,40 @@
+{
+  "acceptance_chain0": 0.11292,
+  "acceptance_chain1": 0.12122,
+  "n_iter_per_chain": 100000,
+  "chains": 2,
+  "kept": "second half, thinned by 10",
+  "seconds_total": 1674,
+  "r_hat": {
+    "log_R_ref": 1.004,
+    "log_g": 1.005,
+    "log_inv_r": 1.01,
+    "logit_rho": 1.009,
+    "log_tau": 1.008,
+    "sigma": 1.005
+  },
+  "ess_bulk": {
+    "log_R_ref": 484.0,
+    "log_g": 339.0,
+    "log_inv_r": 507.0,
+    "logit_rho": 481.0,
+    "log_tau": 302.0,
+    "sigma": 415.0
+  },
+  "ess_bulk_per_second": {
+    "log_R_ref": 0.2889,
+    "log_g": 0.2023,
+    "log_inv_r": 0.3026,
+    "logit_rho": 0.2873,
+    "log_tau": 0.1802,
+    "sigma": 0.2476
+  },
+  "posterior_median": {
+    "log_R_ref": 1.6344049256271513,
+    "log_g": -2.414960884839524,
+    "log_inv_r": 5.165388574221728,
+    "logit_rho": -1.0126288598574003,
+    "log_tau": 3.2834565670009277,
+    "sigma": 0.2213024570487242
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "district": "Ntcheu",
+  "variant": "main",
+  "convergence": {
+    "chains": 4,
+    "draws_per_chain": 1000,
+    "seconds_per_chain": [
+      1307,
+      1448,
+      1346,
+      1334
+    ],
+    "divergences": 0,
+    "mean_leapfrog_steps": 16.414,
+    "e_bfmi_per_chain": [
+      0.806,
+      0.848,
+      0.888,
+      0.833
+    ],
+    "max_r_hat_globals": 1.0028691205876938,
+    "max_r_hat_yearly_innovations": 1.0024317687739956,
+    "min_ess_bulk_globals": 1523.2762427259838,
+    "min_ess_tail_globals": 1714.8514139259973,
+    "min_ess_bulk_yearly_innovations": 4659.052132646807,
+    "ess_bulk_per_second": {
+      "log_alpha": 0.598,
+      "log_R_ref": 0.4331,
+      "log_g": 0.4988,
+      "log_inv_r": 0.2803,
+      "D": 0.8826,
+      "beta": 0.4812,
+      "log_tau": 0.4162,
+      "logit_rho": 0.2894,
+      "delay": 0.8344,
+      "sigma_year": 0.4868,
+      "sigma": 0.7096,
+      "phi": 0.6611,
+      "nu_m1": 0.8706
+    },
+    "summary": {
+      "log_alpha": {
+        "mean": -2.4057,
+        "sd": 0.6035,
+        "eti89_lb": -3.3713,
+        "eti89_ub": -1.4425,
+        "r_hat": 1.0009,
+        "ess_bulk": 3249.91,
+        "ess_tail": 3033.25
+      },
+      "log_R_ref": {
+        "mean": 1.6952,
+        "sd": 0.3798,
+        "eti89_lb": 1.1634,
+        "eti89_ub": 2.3682,
+        "r_hat": 1.0011,
+        "ess_bulk": 2353.5894,
+        "ess_tail": 2446.9601
+      },
+      "log_g": {
+        "mean": -2.3948,
+        "sd": 0.3649,
+        "eti89_lb": -2.9288,
+        "eti89_ub": -1.776,
+        "r_hat": 1.0006,
+        "ess_bulk": 2710.8414,
+        "ess_tail": 2719.838
+      },
+      "log_inv_r": {
+        "mean": 5.1799,
+        "sd": 0.3567,
+        "eti89_lb": 4.6166,
+        "eti89_ub": 5.7334,
+        "r_hat": 1.0029,
+        "ess_bulk": 1523.2762,
+        "ess_tail": 1714.8514
+      },
+      "D": {
+        "mean": 113.1756,
+        "sd": 14.8215,
+        "eti89_lb": 89.6111,
+        "eti89_ub": 137.1303,
+        "r_hat": 1.0016,
+        "ess_bulk": 4796.8776,
+        "ess_tail": 2108.4525
+      },
+      "beta": {
+        "mean": 0.6031,
+        "sd": 0.0868,
+        "eti89_lb": 0.4755,
+        "eti89_ub": 0.7423,
+        "r_hat": 1.0018,
+        "ess_bulk": 2615.3346,
+        "ess_tail": 1783.3244
+      },
+      "log_tau": {
+        "mean": 3.2651,
+        "sd": 0.4291,
+        "eti89_lb": 2.4861,
+        "eti89_ub": 3.8378,
+        "r_hat": 1.0011,
+        "ess_bulk": 2261.8513,
+        "ess_tail": 1758.1365
+      },
+      "logit_rho": {
+        "mean": -0.9823,
+        "sd": 0.4203,
+        "eti89_lb": -1.5899,
+        "eti89_ub": -0.3118,
+        "r_hat": 1.0025,
+        "ess_bulk": 1572.6197,
+        "ess_tail": 1887.975
+      },
+      "delay": {
+        "mean": 14.9218,
+        "sd": 2.7427,
+        "eti89_lb": 10.5517,
+        "eti89_ub": 19.3908,
+        "r_hat": 1.0003,
+        "ess_bulk": 4534.4858,
+        "ess_tail": 2720.91
+      },
+      "sigma_year": {
+        "mean": 0.2933,
+        "sd": 0.0967,
+        "eti89_lb": 0.1637,
+        "eti89_ub": 0.4636,
+        "r_hat": 1.002,
+        "ess_bulk": 2645.3828,
+        "ess_tail": 3350.5417
+      },
+      "sigma": {
+        "mean": 0.2213,
+        "sd": 0.0179,
+        "eti89_lb": 0.192,
+        "eti89_ub": 0.2496,
+        "r_hat": 1.002,
+        "ess_bulk": 3856.5561,
+        "ess_tail": 2601.4419
+      },
+      "phi": {
+        "mean": 0.6643,
+        "sd": 0.0651,
+        "eti89_lb": 0.5603,
+        "eti89_ub": 0.7673,
+        "r_hat": 1.0006,
+        "ess_bulk": 3593.0225,
+        "ess_tail": 2530.3807
+      },
+      "nu_m1": {
+        "mean": 12.806,
+        "sd": 9.4355,
+        "eti89_lb": 4.0104,
+        "eti89_ub": 30.1712,
+        "r_hat": 0.9999,
+        "ess_bulk": 4731.3524,
+        "ess_tail": 3439.6744
+      }
+    }
+  },
+  "posterior_predictive": {
+    "coverage_95_fitted_months": 0.9753694581280788,
+    "coverage_95_all_months": 0.947136563876652,
+    "observed": {
+      "seasonal_peak_trough": 2.4862257705366395,
+      "lag1_autocorrelation": 0.7574770421529909,
+      "share_of_large_monthly_drops": 0.0,
+      "min_log_cases": 8.656433258507741,
+      "max_log_cases": 10.571803985965566
+    },
+    "replicates_q05_q50_q95": {
+      "seasonal_peak_trough": [
+        2.125,
+        2.513,
+        2.995
+      ],
+      "lag1_autocorrelation": [
+        0.713,
+        0.774,
+        0.831
+      ],
+      "share_of_large_monthly_drops": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "min_log_cases": [
+        7.892,
+        8.391,
+        8.692
+      ],
+      "max_log_cases": [
+        10.615,
+        10.908,
+        11.413
+      ]
+    },
+    "posterior_predictive_p_values": {
+      "seasonal_peak_trough": 0.55,
+      "lag1_autocorrelation": 0.675,
+      "share_of_large_monthly_drops": 1.0,
+      "min_log_cases": 0.0775,
+      "max_log_cases": 0.9775
+    }
+  },
+  "numerical_accuracy_on_posterior": {
+    "n_draws": 20,
+    "log_median_cases_max_error_32_vs_128": {
+      "median": 6.887863640336889e-05,
+      "max": 0.0001743871568304911
+    },
+    "gradient_relative_error_32_vs_128": {
+      "median": 0.0006784036329335013,
+      "max": 0.0018895446370820561
+    },
+    "gradient_relative_error_ad_vs_finite_differences": {
+      "median": 5.102576390286093e-08,
+      "max": 8.977407265380724e-08
+    }
+  },
+  "derived": {
+    "climatological_r0_q05_q50_q95": [
+      1.889,
+      2.359,
+      3.408
+    ],
+    "p_climatological_r0_below_1": 0.0,
+    "R_M_reference_q05_q50_q95": [
+      3.152,
+      5.213,
+      11.055
+    ],
+    "mosquito_death_rate_g_q05_q50_q95": [
+      0.052,
+      0.089,
+      0.173
+    ],
+    "duration_of_infection_days_q05_q50_q95": [
+      99.687,
+      177.03,
+      313.04
+    ],
+    "breeding_site_memory_days_q05_q50_q95": [
+      11.751,
+      27.499,
+      47.085
+    ],
+    "reporting_fraction_q05_q50_q95": [
+      0.167,
+      0.268,
+      0.429
+    ],
+    "contraction_vs_prior": {
+      "log_alpha": 0.023,
+      "log_R_ref": 0.936,
+      "log_g": 0.467,
+      "log_inv_r": 0.372,
+      "D": 0.024,
+      "beta": 0.97,
+      "log_tau": 0.489,
+      "logit_rho": 0.823,
+      "delay": 0.164
+    },
+    "posterior_correlation_logR_logalpha": 0.5476416150464641,
+    "posterior_correlation_logR_logitrho": 0.3098051914311464
+  }
+}

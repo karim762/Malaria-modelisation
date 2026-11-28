@@ -1,0 +1,43 @@
+{
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "timing": [
+    {
+      "districts": 1,
+      "dimension": 44,
+      "compile_s": 16.6,
+      "value_and_grad_ms_median": 26.5,
+      "per_district_ms": 26.5
+    },
+    {
+      "districts": 5,
+      "dimension": 144,
+      "compile_s": 20.5,
+      "value_and_grad_ms_median": 178.3,
+      "per_district_ms": 35.7
+    },
+    {
+      "districts": 27,
+      "dimension": 694,
+      "compile_s": 23.6,
+      "value_and_grad_ms_median": 1003.3,
+      "per_district_ms": 37.2
+    }
+  ],
+  "accuracy_at_prior_draws_27_districts": {
+    "draws": 10,
+    "draws_tried": 10,
+    "16_vs_128": {
+      "max_abs_log_m_median": 0.0027480354226114834,
+      "max_abs_log_m_max": 0.014122654569433735,
+      "grad_rel_median": 2.7451894381912703e-05,
+      "grad_rel_max": 0.0002772361319579196
+    },
+    "32_vs_128": {
+      "max_abs_log_m_median": 0.0004964750684131047,
+      "max_abs_log_m_max": 0.0046938370522617845,
+      "grad_rel_median": 6.508620243318846e-06,
+      "grad_rel_max": 8.5657928452294e-05
+    }
+  }
+}

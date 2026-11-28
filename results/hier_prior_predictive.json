@@ -1,0 +1,57 @@
+{
+  "n_draws": 400,
+  "observed": {
+    "sd_mean_log_incidence": 0.3662313609287562,
+    "range_mean_log_incidence": 1.452080097099393,
+    "median_seasonal_ratio": 2.545953467590853,
+    "share_extinct": 0.0
+  },
+  "prior": {
+    "sd_mean_log_incidence": {
+      "q05_q50_q95": [
+        0.056,
+        0.316,
+        0.954
+      ],
+      "share_below_observed": 0.5603015075376885,
+      "n_finite": 398
+    },
+    "range_mean_log_incidence": {
+      "q05_q50_q95": [
+        0.218,
+        1.32,
+        3.772
+      ],
+      "share_below_observed": 0.5527638190954773,
+      "n_finite": 398
+    },
+    "median_seasonal_ratio": {
+      "q05_q50_q95": [
+        1.176,
+        1.534,
+        5.023
+      ],
+      "share_below_observed": 0.8366834170854272,
+      "n_finite": 398
+    },
+    "share_extinct": {
+      "q05_q50_q95": [
+        0.0,
+        0.0,
+        0.074
+      ],
+      "share_below_observed": 0.0,
+      "n_finite": 400
+    }
+  },
+  "district_mean_log_incidence": {
+    "observed_range": [
+      2.6308782505728674,
+      4.08295834767226
+    ],
+    "prior_q025_q975_pooled": [
+      0.913,
+      5.009
+    ]
+  }
+}

@@ -8,7 +8,7 @@ Bayesian fit for one district and the checks made on it. The district is Ntcheu
 (seasonal strength 0.79, 1% of months beyond 4 robust deviations; `results/eda.json`).
 Code: `src/malaria/forced.py`, `src/malaria/priors.py`, `src/malaria/inputs.py`,
 `src/malaria/fit.py`, `src/malaria/mh.py`, `scripts/03_prior_predictive.py` to
-`scripts/09_sensitivity.py`.
+`scripts/10_targeted_chains.py`.
 
 ## 1. Covariates drive emergence, not density
 
@@ -213,7 +213,8 @@ $r$ and $\tau$ half-way, and $R_{\text{ref}}$ is partly traded against $\alpha$.
 These are local, Gaussian statements at points that do not fit the data well. They say
 which directions carry information near those points, not that the posterior is
 unimodal: the seasonal amplitude is not monotone in $R_0$ (`docs/model.md`, Section 7),
-so two separate regions could fit. Section 9 lists what is still needed.
+so two separate regions could fit. Section 9 lists what was still needed; Section 10
+reports it.
 
 ## 7. Reproduction numbers when the forcing is not periodic
 
@@ -221,8 +222,12 @@ With observed rainfall the system is not periodic, and Bacaër's $R_0$ is not de
 for it. Three quantities are kept apart:
 
 - **climatological $R_0$**: Bacaër's $R_0$ of the periodic system obtained by repeating
-  the mean seasonal cycle of the covariates (`forced.climatological_r0`). With monthly
-  piecewise-constant emergence the periodic solution $M(t)$ is computed exactly. This is
+  the mean seasonal cycle of the covariates (`forced.climatological_r0`). Rainfall $z$
+  is constant within each month, but $H$, hence the emergence
+  $\lambda e^{\beta H(t)}$, varies continuously; the periodic $H(t)$ and $M(t)$ are
+  obtained by repeating the climatological year with RK4 (2,920 steps per year) until
+  it repeats, and a test checks them against the fitted ETDRK4 model at every month
+  start (`tests/test_forced.py`). This is
   the threshold quantity reported for a district: it answers "would infection persist
   under the average climate?";
 - **instantaneous $R(t)$**: the constant-coefficient $R_0$ evaluated with the current
@@ -368,8 +373,8 @@ later years are at the edge of what the model produces. The share of large month
 drops is 0 in the data and in nearly all replicates, so it carries no information here.
 
 **Climatological $R_0$** (Section 7), on 800 posterior draws: median 2.42, 90% interval
-[1.86, 3.56]; none of the 800 is below 1 (so the posterior probability is below about
-0.4%, by the rule of three). Across draws, $\log R_0$ has correlation 0.998 with
+[1.86, 3.56]; none of the 800 posterior draws gives a climatological $R_0$ below 1.
+Across draws, $\log R_0$ has correlation 0.998 with
 $\log R_{\text{ref}}$: whether $R_0$ is above 1 is a question about $R_{\text{ref}}$.
 
 **Profiles** (`scripts/09_sensitivity.py`, `results/sensitivity_ntcheu.json`,
@@ -397,6 +402,17 @@ early, and the profile may be underestimated, which can only make the ridge flat
   posterior still visits the ridge: 29 of 4,000 draws have $1/r \lt 67$ days, 25 of them
   in one chain, the excursion visible in the trace plot. Along the ridge $R_{\text{ref}}$
   barely moves: 3.3 at 12 days, 3.4 at 90 days, 7.0 at 403 days.
+
+A maximum of a profile is not necessarily a mode of the posterior, and good $\hat R$
+and ESS do not exclude a region that the chains rarely visit. Two more NUTS chains
+(same settings) were therefore started at the profile maximum for $1/r = 12$ days
+(`scripts/10_targeted_chains.py`, `results/targeted_chains_ntcheu.json`). Both left
+the region within 4 warm-up iterations ($1/r$ above 67 days, the 2.5% prior quantile)
+and returned only rarely: 0.2% and 0.3% of their kept draws have $1/r \lt 67$ days,
+against 0.7% in the main fit. Their posteriors match the main fit: median $1/r$ 180 and 181
+days (main fit 177), median $R_{\text{ref}}$ 5.39 and 5.35 (main fit 5.21), median
+$\rho$ 0.27 (0.27), no divergent transition. With the prior on $1/r$, the short-infection region is a thin
+extension of the main mode, not a separate mode.
 
 So the duration of infection and the reporting fraction are only identified jointly,
 and separately only through the prior on $1/r$; the conclusion on $R_{\text{ref}}$
@@ -438,11 +454,26 @@ $(r, \rho)$ ridge and NUTS is 1.5-3 times faster elsewhere. Timings come from a 
 two-core machine and are indicative. The random-walk proposal scale falls as $1/d$, so
 this parity will not hold for the hierarchical model over 27 districts.
 
-**Simulation-based calibration** (`scripts/08_sbc.py`). Each replicate draws parameters
-from the prior, simulates a data set and refits it with one NUTS chain (400 + 400 draws);
-one replicate takes about 30 minutes, and the replicates are still running. Results
-will be added here with their number; with a few dozen replicates, rank histograms can
-only reveal large miscalibration.
+**Simulation-based calibration** (Talts et al. 2018; `scripts/08_sbc.py`,
+`results/sbc_ntcheu.json`, `figures/sbc_ntcheu.png`). Each replicate draws parameters
+from the prior, simulates monthly cases with the full model (AR(1) Student-$t$
+residuals), refits with one NUTS chain (400 warm-up and 400 kept draws, thinned to
+100), and records the rank of the true value. One replicate takes about 30 minutes on
+this machine; **9 replicates** were run (none died out; one had 5 divergent
+transitions). That is far too few to test uniformity: it can only reveal gross
+miscalibration.
+
+- Kolmogorov-Smirnov p-values for uniform ranks, over 9 parameters: 0.018 for
+  $\operatorname{logit}\rho$, 0.058 for $\log g$, 0.11 for $\log(1/r)$, 0.36 to 0.99
+  for the others. The smallest is not significant after correcting for 9 tests
+  (Bonferroni threshold 0.0056).
+- 90% posterior intervals contain the true value in 76 of 81 cases (94%;
+  Clopper-Pearson 90% interval [87%, 98%]); the 81 intervals are not independent.
+- The ranks of $\operatorname{logit}\rho$ are all at most 51 of 100, and those of
+  $\log(1/r)$ at most 67: in these replicates the posterior tends to lie above the
+  true $\rho$ and $1/r$ together, which is the direction of the ridge described above.
+  With 9 replicates this is a warning, not a finding; settling it needs on the order
+  of a hundred replicates, about two days of computing at the present cost.
 
 **What the fit establishes, and what it does not.** Under this model and average
 climate, transmission in Ntcheu is above the threshold: $R_0$ is about 2.4 (one-generation
@@ -450,7 +481,8 @@ scale), robust to the prior on $R_{\text{ref}}$ and to the $(r, \rho)$ ridge. Th
 conditional on the model structure: no acquired immunity, no superinfection, a constant
 incubation period, rainfall as the only seasonal driver. These structural choices are
 not covered by any of the checks above. $\alpha$, $D$ and $d$ are not learned from the
-data; $1/r$ and $\rho$ only jointly.
+data; $1/r$ and $\rho$ only jointly, and the few calibration replicates suggest, without
+establishing it, that the posterior may sit too high along that ridge.
 
 ## References
 
@@ -488,7 +520,9 @@ data; $1/r$ and $\rho$ only jointly.
 - Smith, D. L., McKenzie, F. E., Snow, R. W. and Hay, S. I. (2007). Revisiting the basic
   reproductive number for malaria and its implications for malaria control.
   *PLoS Biology* 5:e42.
-- Waite, J. L. et al. (2019). Exploring the lower thermal limits for development of the
-  human malaria parasite, *Plasmodium falciparum*. *Biology Letters* 15:20190275.
+- Talts, S., Betancourt, M., Simpson, D., Vehtari, A. and Gelman, A. (2018). Validating
+  Bayesian inference algorithms with simulation-based calibration. arXiv:1804.06788.
 - Vehtari, A., Simpson, D., Gelman, A., Yao, Y. and Gabry, J. (2024). Pareto smoothed
   importance sampling. *Journal of Machine Learning Research* 25(72):1-58.
+- Waite, J. L. et al. (2019). Exploring the lower thermal limits for development of the
+  human malaria parasite, *Plasmodium falciparum*. *Biology Letters* 15:20190275.

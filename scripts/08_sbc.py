@@ -101,6 +101,13 @@ def summarise() -> None:
         ax.axhline(n / 5, color=pl.NEUTRAL, lw=0.8)
         ax.set_title(k, fontsize=7)
         ax.set_xticks([])
+    # pooled over parameters (not independent within a replicate): share of
+    # 90% intervals that contain the truth, with a Clopper-Pearson 90% interval
+    cov = np.array([[r["covered_90"][k] for k in KEYS] for r in reps]).ravel()
+    ci = stats.binomtest(int(cov.sum()), cov.size).proportion_ci(0.9)
+    out["pooled_coverage_90"] = {"covered": int(cov.sum()), "intervals": int(cov.size),
+                                 "share": float(cov.mean()),
+                                 "clopper_pearson_90": [float(ci.low), float(ci.high)]}
     axes[0].set_ylabel("replicates")
     fig.suptitle(f"SBC rank histograms, {n} replicates (line: uniform)", fontsize=9, x=0.01,
                  ha="left")

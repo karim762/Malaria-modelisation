@@ -2,8 +2,8 @@
 
 The single-district model of `docs/inference.md` (Sections 1-2 and 10) is fitted jointly
 to all 27 districts. Code: `src/malaria/hier.py`; checks: `scripts/11_hier_prior_predictive.py`,
-`scripts/13_hier_benchmark.py`; fitting: `scripts/12_fit_hier.py` and
-`scripts/run_hier_mac.sh`.
+`scripts/13_hier_benchmark.py`; fitting: `scripts/12_fit_hier.py`,
+`scripts/14_throughput.py`, `scripts/15_run_queue.py`, `scripts/16_compare_runs.py`.
 
 ## 1. Structure
 
@@ -139,8 +139,8 @@ What was checked:
 
 The structure of the mass matrix and the form of each district parameter are
 therefore options of the fitting script (`--mass diag|blocks|merged|full`,
-`--centred`), and a pilot with a full-length warm-up (1,000 iterations) on 5 districts
-compares them before the 27-district fit (`scripts/pilot_hier_mac.sh`).
+`--centred`), and a pilot with a full-length warm-up compares them before the
+27-district fit (below).
 
 **Running on a local computer** (`scripts/12_fit_hier.py`, one process per chain):
 
@@ -160,21 +160,49 @@ compares them before the 27-district fit (`scripts/pilot_hier_mac.sh`).
 - chains start from independent draws of the prior;
 - `requirements-lock.txt` pins the package versions used here.
 
-On macOS (Apple silicon or Intel), from the repository:
+**Protocol on the local computer** (MacBook Air M2: 4 performance and 4 efficiency
+cores, 8 GB of memory, passive cooling). Measured here as the maximum resident
+size of the process, the gradient alone needs 1.3 GB with 5 districts and 2.2 GB
+with 27, and a fitting process with 27 districts 2.4 GB. With the system and other
+applications, at most two chains can run at once, other applications closed. A passively cooled laptop slows down after some minutes of
+sustained load, so speed is measured over 20 minutes, not over a few evaluations.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-lock.txt && pip install -e . --no-deps
-python -m pytest -q                                  # 42 tests, about 1 minute
-scripts/pilot_hier_mac.sh                            # pilot, 5 runs in parallel
-python scripts/12_fit_hier.py --run pilot_blocks --status
-scripts/run_hier_mac.sh full 4 --mass <choice>       # then the 27-district fit
-python scripts/12_fit_hier.py --run full --status
+python -m pytest -q                                          # 42 tests
+
+# 1. benchmark (about 15 minutes)
+python scripts/13_hier_benchmark.py --out results/hier_benchmark_m2.json
+# 2. sustained speed, one then two processes (20 minutes each)
+python scripts/14_throughput.py --workers 1
+python scripts/14_throughput.py --workers 2
+# 3. pilot on 5 districts: 3 mass-matrix structures x 2 chains, queued
+nohup python scripts/15_run_queue.py pilot --jobs 2 > pilot.log 2>&1 &
+python scripts/12_fit_hier.py --run pilot_blocks --status     # progress, any time
+python scripts/16_compare_runs.py                             # when finished
 ```
 
-Both scripts keep the computer awake with `caffeinate` while the chains run; after a
-restart or an interruption, the same command resumes the missing parts. JAX runs on
-the CPU in double precision; the Metal plugin for Apple GPUs does not support float64.
+Step 2 decides `--jobs` (1 or 2): two processes are worth it only if together they
+evaluate more gradients per second, after 20 minutes, than one alone.
+`--single-thread` (steps 2 and 3) limits each process to one XLA thread; it can be
+tested in the same way. In step 3 the three structures (diagonal, two blocks, one
+merged block) use 1,000 warm-up and 500 kept iterations, two chains each, and are
+compared by `scripts/16_compare_runs.py` on the bulk ESS per second of the global
+parameters (warm-up included), with $\hat R$, tail ESS, divergences and E-BFMI. The
+structure chosen is then checked with a shorter run on the 27 districts before the
+full fit:
+
+```bash
+nohup python scripts/15_run_queue.py run check27 --chains 2 --jobs 2 -- \
+    --mass <choice> --warmup 500 --samples 250 > check27.log 2>&1 &
+nohup python scripts/15_run_queue.py run full --chains 4 --jobs 2 -- \
+    --mass <choice> > full.log 2>&1 &
+```
+
+The queue keeps the computer awake with `caffeinate` while it runs; after a restart
+or an interruption, the same command resumes the missing parts. JAX runs on the CPU
+in double precision; the Metal plugin for Apple GPUs does not support float64.
 
 ## 5. Chronological validation: what must not leak
 

@@ -6,11 +6,14 @@
    cases and the gradient of the log-posterior with 16 and 32 ETDRK4 steps per
    month, against 128 steps.
 
-Writes results/hier_benchmark.json.
+Writes results/hier_benchmark.json, or the file given with --out (use another
+name on another machine, e.g. results/hier_benchmark_m2.json). --timing-only
+skips part 2, which does not depend on the machine.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import platform
@@ -101,12 +104,17 @@ def accuracy(panel):
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(RES / "hier_benchmark.json"))
+    ap.add_argument("--timing-only", dest="timing_only", action="store_true")
+    args = ap.parse_args()
     panel = load_panel()
-    res = {"machine": platform.machine(), "cpu_count": os.cpu_count(),
-           "timing": [timing(panel, n) for n in (1, 5, 27)]}
+    res = {"machine": platform.machine(), "platform": platform.platform(),
+           "cpu_count": os.cpu_count(), "timing": [timing(panel, n) for n in (1, 5, 27)]}
     print(json.dumps(res, indent=2), flush=True)
-    res["accuracy_at_prior_draws_27_districts"] = accuracy(panel)
-    with open(RES / "hier_benchmark.json", "w") as f:
+    if not args.timing_only:
+        res["accuracy_at_prior_draws_27_districts"] = accuracy(panel)
+    with open(args.out, "w") as f:
         json.dump(res, f, indent=2)
     print(json.dumps(res, indent=2))
 

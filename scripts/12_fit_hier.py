@@ -12,8 +12,8 @@ skipped.
     python scripts/12_fit_hier.py --run full --chain 0 1 2 3    # sequentially
     python scripts/12_fit_hier.py --run full --status           # progress
 
-scripts/run_hier_mac.sh starts the chains in parallel, one process each, after
-writing config.json once (--init-only). The run directory holds config.json
+scripts/15_run_queue.py runs several chains as a queue, a set number at a time,
+after writing config.json once (--init-only). The run directory holds config.json
 (arguments, git commit, package versions, platform, checksums of the data
 files) and, per chain, log.txt, warmup_*.npz, draws_*.npz and state.pkl.
 A run directory is never reused with different settings.
@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pickle
 import platform
 import subprocess
@@ -53,7 +54,7 @@ SETTINGS = ("districts", "centred", "mass", "train_end", "warmup", "samples", "c
 
 def versions() -> dict:
     out = {"python": sys.version.split()[0], "platform": platform.platform(),
-           "machine": platform.machine()}
+           "machine": platform.machine(), "xla_flags": os.environ.get("XLA_FLAGS", "")}
     for pkg in ("jax", "jaxlib", "numpyro", "numpy", "scipy", "pandas"):
         try:
             out[pkg] = metadata.version(pkg)
@@ -166,10 +167,11 @@ def run_chain(chain: int, args, panel, run_dir: Path) -> None:
         vals = constrain(z)
         warm = k * C < W
         name = f"warmup_{k:03d}.npz" if warm else f"draws_{k - W // C:03d}.npz"
-        np.savez_compressed(cdir / name, **{f"s_{n}": np.asarray(vals[n]) for n in keep},
-                            **{f"x_{n}": np.stack(v) for n, v in xs.items()})
-        save_state(state, state_path)
         t_run.append(time.time() - t1)
+        np.savez_compressed(cdir / name, **{f"s_{n}": np.asarray(vals[n]) for n in keep},
+                            **{f"x_{n}": np.stack(v) for n, v in xs.items()},
+                            seconds=t_run[-1])
+        save_state(state, state_path)
         left = np.mean(t_run[-5:]) * (n_chunks - k - 1) / 3600
         log(f"chain {chain}: {'warm-up' if warm else 'sampling'} iteration {int(state.i)}/"
             f"{W + args.samples}, chunk {t_run[-1]:.0f} s, mean leapfrog steps "

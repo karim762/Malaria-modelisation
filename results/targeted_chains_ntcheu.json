@@ -1,0 +1,70 @@
+{
+  "start_inv_r_days": 12.0,
+  "chains": [
+    {
+      "file": "Ntcheu_targeted_chain0.npz",
+      "seconds": 1337,
+      "start_log_density": -37.74,
+      "first_warmup_iteration_with_inv_r_above_67_days": 4,
+      "share_warmup_inv_r_below_67_days": 0.007,
+      "share_kept_inv_r_below_67_days": 0.002,
+      "divergences_kept": 0,
+      "inv_r_days_q05_q50_q95": [
+        104.705,
+        180.365,
+        316.195
+      ],
+      "R_ref_q05_q50_q95": [
+        3.34,
+        5.388,
+        10.826
+      ],
+      "rho_q05_q50_q95": [
+        0.17,
+        0.272,
+        0.418
+      ]
+    },
+    {
+      "file": "Ntcheu_targeted_chain1.npz",
+      "seconds": 1237,
+      "start_log_density": -37.74,
+      "first_warmup_iteration_with_inv_r_above_67_days": 3,
+      "share_warmup_inv_r_below_67_days": 0.025,
+      "share_kept_inv_r_below_67_days": 0.003,
+      "divergences_kept": 0,
+      "inv_r_days_q05_q50_q95": [
+        96.075,
+        180.689,
+        329.861
+      ],
+      "R_ref_q05_q50_q95": [
+        3.118,
+        5.354,
+        10.572
+      ],
+      "rho_q05_q50_q95": [
+        0.163,
+        0.273,
+        0.457
+      ]
+    }
+  ],
+  "main_fit": {
+    "inv_r_days_q05_q50_q95": [
+      99.687,
+      177.03,
+      313.04
+    ],
+    "R_ref_q05_q50_q95": [
+      3.152,
+      5.213,
+      11.055
+    ],
+    "log_density_q05_q50_q95": [
+      -51.385,
+      -42.26,
+      -36.097
+    ]
+  }
+}

@@ -97,3 +97,25 @@ def test_delayed_incidence():
     d32 = np.asarray(fm.delayed_incidence(w, days, 14.0))[1:]
     d512 = np.asarray(fm.delayed_incidence(w_fine, days, 14.0))[1:]
     assert np.max(np.abs(d32 / d512 - 1)) < 2e-3
+
+
+def test_periodic_density_matches_fitted_dynamics():
+    """The (H, M) used for the climatological R0 is the periodic orbit of the
+    ETDRK4 model that is fitted, with H varying inside each month."""
+    th = TH._replace(tau=20.0)
+    days = jnp.asarray([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], float)
+    z = jnp.asarray(np.sin(2 * np.pi * (np.arange(12) + 0.5) / 12) * 1.2)
+    temp = jnp.full(12, 24.0)
+    tg, H, M = fm.periodic_breeding_and_density(th, days, z)
+    u = fm.equilibrium(th, 24.0)
+    for _ in range(15):
+        _, u = fm.simulate(th, days, z, temp, jnp.zeros(12), u)
+    starts = np.concatenate([[0.0], np.cumsum(days)])[:-1]
+    for j in range(12):
+        u_j = u if j == 0 else fm.simulate(th, days[:j], z[:j], temp[:j], jnp.zeros(j), u)[1]
+        i = int(np.argmin(np.abs(tg - starts[j])))
+        assert float(u_j[fm.K + 3]) == pytest.approx(H[i], abs=1e-6)
+        assert float(u_j[fm.K + 2]) == pytest.approx(M[i], rel=1e-6)
+    # H is not constant within a month
+    first = tg < 31
+    assert np.ptp(H[first]) > 0.05

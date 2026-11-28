@@ -211,38 +211,30 @@ def effective_r(th: Theta, u, temp):
     return instantaneous_r0(th, M, temp) * jnp.sqrt((1 - x) * S / M)
 
 
-def climatological_r0(th: Theta, clim_days, clim_z, clim_temp, h: float = 0.5) -> float:
-    """Bacaer's R0 for the periodic system obtained by repeating the mean
-    seasonal cycle of the covariates (one-generation scale).
+def periodic_breeding_and_density(th: Theta, clim_days, clim_z, n_grid: int = 2920,
+                                  years: int = 10):
+    """Periodic breeding-site index H(t) and mosquito density M(t) under the
+    climatological year, on a uniform grid of n_grid steps (classical RK4).
 
-    The periodic breeding-site index H(t) and mosquito density M(t) are
-    obtained by integrating the climatological year until it repeats.
-    """
-    from .periodic import periodic_r0
-
+    z is constant within each month and H follows it continuously, so the
+    emergence lam * exp(beta H) varies inside the month. Both equations are
+    linear in their own variable, so repeating the year from (0, lam/g)
+    converges to the periodic solution; the last repetition is returned."""
     days = np.asarray(clim_days, float)
     edges = np.concatenate([[0.0], np.cumsum(days)])
     period = edges[-1]
     z_m = np.asarray(clim_z, float)
-    kap_m = np.asarray(kappa(np.asarray(clim_temp), th.D))
-
-    def month_of(t):
-        j = min(int(np.searchsorted(edges, t % period, side="right") - 1), 11)
-        return j, (t % period) - edges[j]
-
-    # periodic (H, M): both equations are linear in their own variable, so ten
-    # repetitions of the year from (0, lam/g) reach the periodic solution
-    n_grid = 2920
     tg = np.linspace(0.0, period, n_grid + 1)
     hstep = period / n_grid
+    month = np.minimum(np.searchsorted(edges, tg[:-1] + 1e-9, side="right") - 1, 11)
     H, M = 0.0, th.lam / th.g
-    for _ in range(10):
+    for _ in range(years):
         Hs, Ms = [H], [M]
         for i in range(n_grid):
-            j, _ = month_of(tg[i] + 1e-9)
+            zj = z_m[month[i]]
 
             def fHM(H_, M_):
-                return (z_m[j] - H_) / th.tau, th.lam * np.exp(th.beta * H_) - th.g * M_
+                return (zj - H_) / th.tau, th.lam * np.exp(th.beta * H_) - th.g * M_
 
             k1 = fHM(H, M)
             k2 = fHM(H + hstep / 2 * k1[0], M + hstep / 2 * k1[1])
@@ -252,7 +244,25 @@ def climatological_r0(th: Theta, clim_days, clim_z, clim_temp, h: float = 0.5) -
             M += hstep / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
             Hs.append(H)
             Ms.append(M)
-    Ms = np.array(Ms)
+    return tg, np.array(Hs), np.array(Ms)
+
+
+def climatological_r0(th: Theta, clim_days, clim_z, clim_temp, h: float = 0.5) -> float:
+    """Bacaer's R0 for the periodic system obtained by repeating the mean
+    seasonal cycle of the covariates (one-generation scale), with the periodic
+    H(t) and M(t) of periodic_breeding_and_density."""
+    from .periodic import periodic_r0
+
+    days = np.asarray(clim_days, float)
+    edges = np.concatenate([[0.0], np.cumsum(days)])
+    period = edges[-1]
+    kap_m = np.asarray(kappa(np.asarray(clim_temp), th.D))
+
+    def month_of(t):
+        j = min(int(np.searchsorted(edges, t % period, side="right") - 1), 11)
+        return j, (t % period) - edges[j]
+
+    tg, _, Ms = periodic_breeding_and_density(th, clim_days, clim_z)
 
     def M_of(t):
         return float(np.interp(t % period, tg, Ms))

@@ -2,7 +2,9 @@
 
 Mosquito emergence, not density, is the input: dM/dt = Lambda(t) - g M with
 Lambda >= 0, so the biological region stays invariant whatever the covariates
-do (docs/inference.md, Section 2).
+do (docs/inference.md, Section 1). Rainfall acts through a breeding-site
+index H with memory tau, dH/dt = (z(t) - H) / tau, and
+Lambda(t) = lam * exp(beta H + u(t)).
 
 Only the products a*b and a*c enter the incidence (Section 3), so mosquito
 quantities are scaled by a*b and the parameters are
@@ -11,7 +13,7 @@ quantities are scaled by a*b and the parameters are
     lam   = a b Lambda_bar  (scaled emergence per human per day)
     g, r, and the degree-day constant D of the incubation period.
 
-States (scaled): x, E_1..E_k, Y, M, W.
+States (scaled): x, E_1..E_k, Y, M, H, W.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from .integrate import etdrk4_step, rk4_step
+from .integrate import etdrk4_coefficients, etdrk4_step_fixed, rk4_step
 
 jax.config.update("jax_enable_x64", True)
 
@@ -37,7 +39,8 @@ class Theta(NamedTuple):
     g: float          # mosquito death rate
     r: float          # human recovery rate
     D: float          # degree-days of the incubation period
-    beta: float       # effect of the standardised covariate on log emergence
+    beta: float       # effect of the breeding-site index on log emergence
+    tau: float = 14.0  # memory of breeding sites (days)
 
 
 def kappa(temp, D):
@@ -46,42 +49,53 @@ def kappa(temp, D):
     return K * excess / D
 
 
-def rhs(u, lam_t, kappa_t, th: Theta):
-    x, E, Y, M = u[0], u[1:1 + K], u[1 + K], u[2 + K]
+def rhs(u, z_t, latent_t, kappa_t, th: Theta):
+    """State u = [x, E_1..E_K, Y, M, H, W]; H is the breeding-site index, which
+    relaxes towards the rainfall index z with time constant tau, and drives
+    emergence lam * exp(beta * H + latent)."""
+    x, E, Y, M, H = u[0], u[1:1 + K], u[1 + K], u[2 + K], u[3 + K]
     S = M - jnp.sum(E) - Y
+    lam_t = th.lam * jnp.exp(th.beta * H + latent_t)
     foi = Y                                   # scaled: a*b*Y
     dx = foi * (1 - x) - th.r * x
     inflow = th.alpha * x * S
     dE = jnp.concatenate([jnp.atleast_1d(inflow), kappa_t * E[:-1]]) - (kappa_t + th.g) * E
     dY = kappa_t * E[-1] - th.g * Y
     dM = lam_t - th.g * M
+    dH = (z_t - H) / th.tau
     dW = foi * (1 - x)
-    return jnp.concatenate([jnp.atleast_1d(dx), dE, jnp.atleast_1d(dY),
-                            jnp.atleast_1d(dM), jnp.atleast_1d(dW)])
+    return jnp.concatenate([jnp.atleast_1d(dx), dE, jnp.stack([dY, dM, dH, dW])])
 
 
 def linear_part(u, kappa_t, th: Theta):
-    """Diagonal of the stiff linear part, frozen at the start of a step.
+    """Diagonal of the stiff linear part, frozen at the start of each step.
     The fast mode is human infection at rate Y + r when the force of
     infection is large (docs/inference.md, Section 5)."""
     return jnp.concatenate([jnp.atleast_1d(-(u[1 + K] + th.r)),
                             jnp.full(K, -(kappa_t + th.g)),
-                            jnp.array([-th.g, -th.g, 0.0])])
+                            jnp.stack([-th.g, -th.g, -1.0 / th.tau, 0.0])])
 
 
 def month_path(u, inputs, th: Theta, method: str = "etdrk4", substeps: int = SUBSTEPS):
     """Advance one calendar month; returns the new state and the cumulative
     infections W at the substeps 0, h, ..., days (length substeps + 1)."""
     days, z, temp, latent = inputs
-    lam_t = th.lam * jnp.exp(th.beta * z + latent)
     kap = kappa(temp, th.D)
     h = days / substeps
-    f = lambda t, v: rhs(v, lam_t, kap, th)
-    lin = lambda t, v: linear_part(v, kap, th)
+    f = lambda t, v: rhs(v, z, latent, kap, th)
 
     if method == "etdrk4":
+        # Only the human component of L changes with the state; the coefficients
+        # of the others are computed once per month, those of x at every step.
+        L_month = linear_part(u, kap, th)
+        coef_month = etdrk4_coefficients(L_month, h)
+
         def body(v, _):
-            v = etdrk4_step(f, lin, 0.0, v, h)
+            Lx = -(v[1 + K] + th.r)
+            cx = etdrk4_coefficients(jnp.atleast_1d(Lx), h)
+            L = L_month.at[0].set(Lx)
+            coef = tuple(cm.at[0].set(c[0]) for cm, c in zip(coef_month, cx))
+            v = etdrk4_step_fixed(f, L, coef, 0.0, v, h)
             return v, v[-1]
     else:
         def body(v, _):
@@ -137,8 +151,9 @@ def delayed_incidence(w, days, delay):
 
 
 def equilibrium(th: Theta, temp):
-    """Endemic equilibrium for constant emergence lam and temperature
-    (disease-free if R_M <= 1). Written in jax.numpy so it can be vmapped."""
+    """Endemic equilibrium for constant emergence lam (breeding-site index 0)
+    and temperature (disease-free if R_M <= 1). Written in jax.numpy so it can
+    be vmapped."""
     kap = kappa(temp, th.D)
     q = kap / (kap + th.g)
     P = q ** K
@@ -149,7 +164,8 @@ def equilibrium(th: Theta, temp):
     phi = th.alpha * x * M / (1 + ac_g * x)
     E = phi * q ** jnp.arange(K) / (kap + th.g)
     Y = phi * P / th.g
-    return jnp.concatenate([jnp.atleast_1d(x), E, jnp.stack([Y, M, jnp.zeros_like(M)])])
+    zero = jnp.zeros_like(M)
+    return jnp.concatenate([jnp.atleast_1d(x), E, jnp.stack([Y, M, zero, zero])])
 
 
 def spin_up(th: Theta, clim_days, clim_z, clim_temp, years: int = 8):
@@ -199,34 +215,47 @@ def climatological_r0(th: Theta, clim_days, clim_z, clim_temp, h: float = 0.5) -
     """Bacaer's R0 for the periodic system obtained by repeating the mean
     seasonal cycle of the covariates (one-generation scale).
 
-    With piecewise-constant monthly inputs the periodic M(t) is exact:
-    within a month M relaxes exponentially towards Lambda_t / g.
+    The periodic breeding-site index H(t) and mosquito density M(t) are
+    obtained by integrating the climatological year until it repeats.
     """
     from .periodic import periodic_r0
 
     days = np.asarray(clim_days, float)
     edges = np.concatenate([[0.0], np.cumsum(days)])
     period = edges[-1]
-    lam_m = th.lam * np.exp(th.beta * np.asarray(clim_z))
+    z_m = np.asarray(clim_z, float)
     kap_m = np.asarray(kappa(np.asarray(clim_temp), th.D))
-    # periodic M at month starts: M_{j+1} = q_j M_j + (1-q_j) lam_j/g
-    q = np.exp(-th.g * days)
-    A, B = 1.0, 0.0                      # M_12 = A M_0 + B
-    for j in range(12):
-        A, B = q[j] * A, q[j] * B + (1 - q[j]) * lam_m[j] / th.g
-    M0 = B / (1 - A)
-    M_start = [M0]
-    for j in range(11):
-        M_start.append(q[j] * M_start[-1] + (1 - q[j]) * lam_m[j] / th.g)
-    M_start = np.array(M_start)
 
     def month_of(t):
         j = min(int(np.searchsorted(edges, t % period, side="right") - 1), 11)
         return j, (t % period) - edges[j]
 
+    # periodic (H, M): both equations are linear in their own variable, so ten
+    # repetitions of the year from (0, lam/g) reach the periodic solution
+    n_grid = 2920
+    tg = np.linspace(0.0, period, n_grid + 1)
+    hstep = period / n_grid
+    H, M = 0.0, th.lam / th.g
+    for _ in range(10):
+        Hs, Ms = [H], [M]
+        for i in range(n_grid):
+            j, _ = month_of(tg[i] + 1e-9)
+
+            def fHM(H_, M_):
+                return (z_m[j] - H_) / th.tau, th.lam * np.exp(th.beta * H_) - th.g * M_
+
+            k1 = fHM(H, M)
+            k2 = fHM(H + hstep / 2 * k1[0], M + hstep / 2 * k1[1])
+            k3 = fHM(H + hstep / 2 * k2[0], M + hstep / 2 * k2[1])
+            k4 = fHM(H + hstep * k3[0], M + hstep * k3[1])
+            H += hstep / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+            M += hstep / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+            Hs.append(H)
+            Ms.append(M)
+    Ms = np.array(Ms)
+
     def M_of(t):
-        j, s = month_of(t)
-        return lam_m[j] / th.g + (M_start[j] - lam_m[j] / th.g) * np.exp(-th.g * s)
+        return float(np.interp(t % period, tg, Ms))
 
     d = K + 2
 

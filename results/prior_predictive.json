@@ -1,29 +1,29 @@
 {
   "district": "Ntcheu",
-  "lag_months": 1,
+  "lag_months": 0,
   "n_draws": 1000,
   "etdrk4_share_finite_and_inside_region": 1.0,
-  "rk4_share_finite_and_inside_region": 0.897,
-  "rk4_share_nan": 0.10199999999999998,
+  "rk4_share_finite_and_inside_region": 0.936,
+  "rk4_share_nan": 0.06399999999999995,
   "etdrk4_max_log_incidence_error_vs_128_steps": {
     "n_draws": 99,
     "n_extinct_draws": 1,
-    "median": 1.4357443340884402e-05,
-    "q99": 0.0035792645782035744,
-    "max": 0.006170148204274417
+    "median": 8.631086066301918e-06,
+    "q99": 0.0030198914052755738,
+    "max": 0.004293884132272163
   },
   "reference_check_etdrk4_128_vs_rk4_256": {
     "n_draws": 97,
-    "median": 5.6817041071965946e-08,
-    "max": 9.575366119818352e-05
+    "median": 3.2911700476034866e-08,
+    "max": 1.762249763448409e-05
   },
   "rk4_h_times_spectral_radius_finite_draws": {
-    "median": 0.7845924471838852,
-    "q99": 3.1437092530207424,
-    "q999": 3.3277134842036107,
-    "max": 3.341710974206309,
-    "share_above_2": 0.066815144766147,
-    "share_above_2785": 0.01893095768374165
+    "median": 0.5633821249747858,
+    "q99": 2.8209558590747887,
+    "q999": 3.055251865530965,
+    "max": 3.215755404109841,
+    "share_above_2": 0.050213675213675216,
+    "share_above_2785": 0.010683760683760684
   },
   "observed_incidence_per_1000": [
     8.712611022414988,
@@ -31,20 +31,20 @@
     77.40411970840839
   ],
   "prior_incidence_per_1000_q025_q50_q975": [
-    1.13,
-    27.71,
-    184.6
+    2.26,
+    30.47,
+    168.26
   ],
   "share_of_observed_months_inside_prior_95": 1.0,
   "prior_seasonal_peak_trough_q05_q50_q95": [
-    1.63,
-    6.61,
-    44.87
+    1.1,
+    1.31,
+    5.82
   ],
   "prior_r0_climatological_q05_q50_q95": [
-    1.68,
-    6.3,
-    25.37
+    1.69,
+    6.08,
+    25.34
   ],
   "prior_r0_constant_q05_q50_q95": [
     1.59,

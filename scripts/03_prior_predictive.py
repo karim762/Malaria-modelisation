@@ -20,7 +20,7 @@ from malaria.priors import sample, theta
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG, RES = ROOT / "figures", ROOT / "results"
-DISTRICT, LAG, N_DRAWS, N_R0, N_REF = "Ntcheu", 1, 1000, 200, 100
+DISTRICT, LAG, N_DRAWS, N_R0, N_REF = "Ntcheu", 0, 1000, 200, 100
 
 
 def run_paths(th, inp, method="etdrk4", substeps=fm.SUBSTEPS):
@@ -40,9 +40,7 @@ def run_paths(th, inp, method="etdrk4", substeps=fm.SUBSTEPS):
 def spectral_radius(states, th, inp):
     """Largest |eigenvalue| of the Jacobian at each month start."""
     def one(u, z, temp):
-        lam_t = th.lam * jnp.exp(th.beta * z)
-        J = jax.jacfwd(lambda v: fm.rhs(v, lam_t, fm.kappa(temp, th.D), th))(u)
-        return J
+        return jax.jacfwd(lambda v: fm.rhs(v, z, 0.0, fm.kappa(temp, th.D), th))(u)
     Js = np.asarray(jax.vmap(one)(states, inp.z, inp.temp))
     return np.max(np.abs(np.linalg.eigvals(Js)), axis=-1)
 
@@ -51,6 +49,9 @@ def main() -> None:
     pl.setup()
     rng = np.random.default_rng(20261127)
     inp = district_inputs(load_panel(), DISTRICT, lag=LAG)
+    # fitted (main) variant: incubation period at the mean temperature (docs/inference.md, Section 10)
+    t_mean = float(inp.clim_temp.mean())
+    inp = inp._replace(temp=np.full(len(inp.temp), t_mean), clim_temp=np.full(12, t_mean))
     inp_j = inp._replace(**{k: jnp.asarray(v) for k, v in inp._asdict().items()
                             if k not in ("dates", "adjusted")})
     draws = sample(N_DRAWS, float(inp.clim_temp.mean()), rng)
@@ -59,8 +60,10 @@ def main() -> None:
     def invariant(states):
         x = states[..., 0]
         S = states[..., fm.K + 2] - states[..., 1:fm.K + 1].sum(-1) - states[..., fm.K + 1]
+        # all states but H (a standardised index, may be negative) and W
+        nonneg = states[..., : fm.K + 3]
         inside = ((x >= -1e-12) & (x <= 1 + 1e-12) & (S >= -1e-12)
-                  & (states[..., :-1] >= -1e-12).all(-1)).all(-1)
+                  & (nonneg >= -1e-12).all(-1)).all(-1)
         return inside
 
     # classical RK4 with the same number of steps, for comparison

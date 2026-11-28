@@ -3,10 +3,12 @@ differentiated and used inside the sampler."""
 
 from __future__ import annotations
 
+import math
 from typing import Callable
 
 import jax
 import jax.numpy as jnp
+import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
@@ -51,6 +53,53 @@ def etd_coefficients(z):
     f2 = jnp.mean((2 + w + ew * (-2 + w)) / w ** 3, axis=-1).real
     f3 = jnp.mean((-4 - 3 * w - w ** 2 + ew * (4 - w)) / w ** 3, axis=-1).real
     return q, f1, f2, f3
+
+
+def phi_functions(z, terms: int = 12):
+    """phi_1, phi_2, phi_3 of a real array z, phi_k(z) = sum_j z^j / (j + k)!.
+
+    Closed forms for |z| >= 1, Taylor series below (no cancellation); the
+    double `where` keeps the gradients finite on both branches.
+    """
+    small = jnp.abs(z) < 1.0
+    zs = jnp.where(small, 0.5, z)                   # safe argument for closed forms
+    ez = jnp.exp(zs)
+    p1 = (ez - 1) / zs
+    p2 = (ez - 1 - zs) / zs ** 2
+    p3 = (ez - 1 - zs - zs ** 2 / 2) / zs ** 3
+    zt = jnp.where(small, z, 0.0)
+    fact = np.array([math.factorial(j) for j in range(terms + 3)], dtype=float)
+    powers = zt[..., None] ** np.arange(terms)
+    t1 = jnp.sum(powers / fact[1:terms + 1], axis=-1)
+    t2 = jnp.sum(powers / fact[2:terms + 2], axis=-1)
+    t3 = jnp.sum(powers / fact[3:terms + 3], axis=-1)
+    return (jnp.where(small, t1, p1), jnp.where(small, t2, p2), jnp.where(small, t3, p3))
+
+
+def etdrk4_coefficients(L, h):
+    """Everything ETDRK4 needs for a diagonal L and a step h, from the
+    phi-functions: q = phi_1(z/2)/2, f1 = phi_1 - 3 phi_2 + 4 phi_3,
+    f2 = phi_2 - 2 phi_3, f3 = -phi_2 + 4 phi_3 (Cox and Matthews' expressions
+    rewritten; checked against the contour means in the tests)."""
+    z = h * L
+    p1, p2, p3 = phi_functions(z)
+    q = phi_functions(z / 2)[0] / 2
+    return jnp.exp(z), jnp.exp(z / 2), q, p1 - 3 * p2 + 4 * p3, p2 - 2 * p3, -p2 + 4 * p3
+
+
+def etdrk4_step_fixed(f, L, coef, t, u, h):
+    """ETDRK4 step with a diagonal L and precomputed coefficients, for when L
+    is frozen over several steps."""
+    E, E2, q, f1, f2, f3 = coef
+    N = lambda s, v: f(s, v) - L * v
+    Nu = N(t, u)
+    a = E2 * u + h * q * Nu
+    Na = N(t + h / 2, a)
+    b = E2 * u + h * q * Na
+    Nb = N(t + h / 2, b)
+    c = E2 * a + h * q * (2 * Nb - Nu)
+    Nc = N(t + h, c)
+    return E * u + h * (f1 * Nu + 2 * f2 * (Na + Nb) + f3 * Nc)
 
 
 def etdrk4_step(f, lin, t, u, h):

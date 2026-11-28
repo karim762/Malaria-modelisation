@@ -25,11 +25,11 @@ from malaria.priors import sample
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
-DISTRICT, LAG, N_DRAWS, N_BEST, SIGMA = "Ntcheu", 1, 1000, 20, 0.16
+DISTRICT, LAG, N_DRAWS, N_BEST, SIGMA = "Ntcheu", 0, 1000, 20, 0.16
 
 NAMES = ["log alpha", "log R_ref", "log g", "log r", "log D", "beta", "logit rho",
-         "log delay"]
-PRIOR_SD = np.array([np.hypot(0.35, 0.5), 1.5, 0.5, 0.45, 15 / 111, 0.5, 1.0, 3 / 14])
+         "log delay", "log tau"]
+PRIOR_SD = np.array([np.hypot(0.35, 0.5), 1.5, 0.5, 0.45, 15 / 111, 0.5, 1.0, 3 / 14, 0.6])
 
 
 def make_log_mu(inp, temp_ref):
@@ -38,11 +38,11 @@ def make_log_mu(inp, temp_ref):
 
     def log_mu(phi):
         alpha, R_ref, g, r, D = (jnp.exp(phi[i]) for i in range(5))
-        beta, rho, delay = phi[5], jax.nn.sigmoid(phi[6]), jnp.exp(phi[7])
+        beta, rho, delay, tau = phi[5], jax.nn.sigmoid(phi[6]), jnp.exp(phi[7]), jnp.exp(phi[8])
         kap = fm.kappa(temp_ref, D)
         P = (kap / (kap + g)) ** fm.K
         lam = R_ref * r * g ** 2 / (alpha * P)
-        th = fm.Theta(alpha=alpha, lam=lam, g=g, r=r, D=D, beta=beta)
+        th = fm.Theta(alpha=alpha, lam=lam, g=g, r=r, D=D, beta=beta, tau=tau)
         u0 = fm.spin_up(th, *clim)
         w, _ = fm.simulate_cumulative(th, days, z, temp, jnp.zeros_like(days), u0)
         reported = fm.delayed_incidence(w, days, delay)[1:]
@@ -53,11 +53,14 @@ def make_log_mu(inp, temp_ref):
 
 def main() -> None:
     inp = district_inputs(load_panel(), DISTRICT, lag=LAG)
+    # fitted (main) variant: incubation period at the mean temperature (docs/inference.md, Section 10)
+    t_mean = float(inp.clim_temp.mean())
+    inp = inp._replace(temp=np.full(len(inp.temp), t_mean), clim_temp=np.full(12, t_mean))
     temp_ref = float(inp.clim_temp.mean())
     d = sample(N_DRAWS, temp_ref, np.random.default_rng(20261127))
     phi = np.column_stack([np.log(d["alpha"]), np.log(d["R_ref"]), np.log(d["g"]),
                            np.log(d["r"]), np.log(d["D"]), d["beta"],
-                           special.logit(d["rho"]), np.log(d["delay"])])
+                           special.logit(d["rho"]), np.log(d["delay"]), np.log(d["tau"])])
     log_mu = jax.jit(make_log_mu(inp, temp_ref))
     batch = jax.jit(jax.vmap(make_log_mu(inp, temp_ref)))
     lm = np.asarray(batch(jnp.asarray(phi)))

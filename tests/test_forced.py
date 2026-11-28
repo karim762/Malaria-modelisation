@@ -44,7 +44,7 @@ def test_invariant_region_under_extreme_forcing():
     path = np.asarray(path)
     S = path[:, fm.K + 2] - path[:, 1:fm.K + 1].sum(1) - path[:, fm.K + 1]
     assert path[:, 0].min() >= 0 and path[:, 0].max() <= 1
-    assert path[:, :-1].min() >= 0 and S.min() >= 0
+    assert path[:, : fm.K + 3].min() >= 0 and S.min() >= 0
 
 
 def test_climatological_r0_constant_inputs():

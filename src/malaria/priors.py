@@ -41,6 +41,10 @@ PRIORS = {
     "beta": (stats.norm(loc=0.5, scale=0.5),
              "effect of standardised log rainfall on log emergence",
              "weakly informative, positive mean: rain creates breeding sites"),
+    "tau": (stats.lognorm(s=0.6, scale=14.0),
+            "memory of breeding sites (days)",
+            "weakly informative; larval development takes about 9-12 days in the "
+            "tropics (CDC), habitats persist for days to weeks"),
     "rho": (None,  # logit-normal, sampled below
             "fraction of new infections that become reported confirmed cases",
             "weakly informative: logit(rho) ~ N(logit 0.2, 1)"),
@@ -59,7 +63,7 @@ PRIORS = {
 def sample(n: int, temp_ref: float, rng: np.random.Generator) -> dict:
     """Draw n parameter sets; returns named arrays including the derived ones."""
     out = {}
-    for name in ("a", "g", "inv_r", "D", "R_ref", "beta", "delay", "sigma"):
+    for name in ("a", "g", "inv_r", "D", "R_ref", "beta", "tau", "delay", "sigma"):
         out[name] = PRIORS[name][0].rvs(size=n, random_state=rng)
     nu_dist = stats.gamma(a=2.0, scale=10.0)
     u = rng.uniform(nu_dist.cdf(1.0), 1.0, size=n)
@@ -78,4 +82,4 @@ def sample(n: int, temp_ref: float, rng: np.random.Generator) -> dict:
 
 def theta(draws: dict) -> Theta:
     return Theta(alpha=draws["alpha"], lam=draws["lam"], g=draws["g"], r=draws["r"],
-                 D=draws["D"], beta=draws["beta"])
+                 D=draws["D"], beta=draws["beta"], tau=draws["tau"])

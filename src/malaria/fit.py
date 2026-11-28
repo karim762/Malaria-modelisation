@@ -87,7 +87,9 @@ def ar1_student_loglik(resid, valid, phi, sigma, nu):
     """Log-likelihood of AR(1) residuals with Student-t innovations.
 
     A month whose predecessor is not observed (start of the series, or after the
-    excluded months) is given the stationary scale sigma / sqrt(1 - phi^2)."""
+    excluded months) is given a Student-t with the stationary scale
+    sigma / sqrt(1 - phi^2): an approximation, since the stationary law of an
+    AR(1) with Student innovations is not Student-t."""
     prev = jnp.concatenate([jnp.zeros(1), resid[:-1]])
     prev_valid = jnp.concatenate([jnp.zeros(1, bool), valid[:-1]])
     innov = resid - phi * prev

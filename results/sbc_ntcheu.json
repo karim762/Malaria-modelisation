@@ -41,11 +41,6 @@
   },
   "pooled_coverage_90": {
     "covered": 76,
-    "intervals": 81,
-    "share": 0.9382716049382716,
-    "clopper_pearson_90": [
-      0.8745871091620333,
-      0.9753646164124925
-    ]
+    "intervals": 81
   }
 }

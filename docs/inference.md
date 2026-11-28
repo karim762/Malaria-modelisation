@@ -296,7 +296,13 @@ reports each.
 - monthly: the log residuals $e_t = \log y_t - \log m_t$ follow an AR(1) with
   Student-$t$ innovations, $e_t = \phi\, e_{t-1} + \sigma\, \varepsilon_t$,
   integrated analytically in the likelihood. A month whose predecessor is not observed
-  gets the stationary scale $\sigma/\sqrt{1-\phi^2}$.
+  (the first month, and the first month after the excluded 2013-2014) gets a Student-$t$
+  with the stationary scale $\sigma/\sqrt{1-\phi^2}$. This is an approximation: with
+  Student innovations the stationary law of an AR(1) is not a Student-$t$. The simulator used for calibration (`scripts/08_sbc.py`) starts the
+  series with the same approximation, then runs the AR(1) through 2013-2014, so the
+  two differ only in the month after the gap, which the model treats as a fresh start;
+  the dependence it ignores there is $\phi^{25}$, below $2 \times 10^{-3}$ over the
+  90% posterior interval of $\phi$.
 
 Priors added to Section 4: $\sigma_{\text{year}}, \sigma \sim$ half-normal(0.3),
 $\phi \sim \mathcal U(-1, 1)$, $\epsilon_k \sim \mathcal N(0, 1)$. The 24 provider-adjusted
@@ -467,8 +473,9 @@ miscalibration.
   $\operatorname{logit}\rho$, 0.058 for $\log g$, 0.11 for $\log(1/r)$, 0.36 to 0.99
   for the others. The smallest is not significant after correcting for 9 tests
   (Bonferroni threshold 0.0056).
-- 90% posterior intervals contain the true value in 76 of 81 cases (94%;
-  Clopper-Pearson 90% interval [87%, 98%]); the 81 intervals are not independent.
+- 90% posterior intervals contain the true value in 76 of 81 cases. This is
+  descriptive only: the 9 intervals of one replicate are not independent, so no
+  binomial interval is attached.
 - The ranks of $\operatorname{logit}\rho$ are all at most 51 of 100, and those of
   $\log(1/r)$ at most 67: in these replicates the posterior tends to lie above the
   true $\rho$ and $1/r$ together, which is the direction of the ridge described above.

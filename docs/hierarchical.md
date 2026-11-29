@@ -90,6 +90,13 @@ another job ran on the second core):
 | 5 | 144 | 178 ms | 36 ms |
 | 27 | 694 | 1.0 s | 37 ms |
 
+On the MacBook Air M2 used for the fits (`results/hier_benchmark_m2.json`): 19.6 ms,
+107 ms and 563 ms, about 21 ms per district. Over 20 minutes of sustained load the time
+per evaluation did not change (0.560 s in the first five minutes, 0.558 s in the last),
+and two processes at once took 0.616 s each, 3.24 evaluations per second together
+against 1.79 for one (`results/throughput_m2.json`). The accuracy figures below came out
+the same on both machines.
+
 Vectorising does not reduce the cost per district: one ETDRK4 step costs about the
 same per district whether districts are integrated one by one or together, so the
 cost grows linearly with their number.
@@ -229,6 +236,61 @@ following 1-12 months. Everything the forecast uses must be known at the origin:
   the origin;
 - **scores**: CRPS on $\log(1 + Y)$ for each horizon, against a seasonal naive forecast
   and SARIMA fitted on the same training months.
+
+## 6. Pilot on 5 districts: two explanations of the differences between districts
+
+Three mass-matrix structures, two chains each, 1,000 warm-up and 500 kept iterations,
+on Balaka, Blantyre, Chikwawa, Chiradzulu and Chitipa, run on the MacBook Air two
+chains at a time (`results/pilot_comparison.json`, recomputed here from the saved
+draws):
+
+| mass matrix | largest $\hat R$ | smallest bulk / tail ESS (globals) | divergences | mean leapfrog steps | hours, warm-up included | bulk ESS per second |
+|---|---|---|---|---|---|---|
+| diagonal | 1.016 | 195 / 249 | 4 | 120 | 10.3 | 0.0052 |
+| two dense blocks | 1.018 | 123 / 56 | 6 | 91 | 10.6 | 0.0032 |
+| one merged block | 1.453 | 4 / 8 | 4 | 95 | 9.9 | 0.0001 |
+
+The table alone would favour the diagonal matrix. It does not settle the choice,
+because the poor $\hat R$ of the merged run does not come from its mass matrix
+(`scripts/17_pilot_modes.py`, `results/pilot_modes.json`, `figures/pilot_modes.png`):
+
+- **Two regions.** Chain 1 of the merged run spent its warm-up and most of its first 300
+  kept draws at long breeding-site memory ($\mu_{\log\tau} \gt 2.8$, $\tau$ above 16 days;
+  92% of warm-up iterations after the 300th, 61% of kept draws), then moved to where
+  the five other chains were and stayed there. The five others spent 5-8% of their
+  iterations above that threshold. Call the first region B (304 draws) and the
+  second A (2,500 draws).
+- **What differs.** In A the districts differ through the mosquito death rate and the
+  sensitivity to rainfall (spreads $s_{\log g} = 0.55$, $s_\beta = 0.60$) and share
+  nearly the same breeding-site memory ($s_{\log\tau} = 0.19$, median $\tau$ 10 days).
+  In B it is the reverse: $s_{\log\tau} = 0.57$ (median $\tau$ 27 days), $s_{\log g} = 0.20$,
+  $s_\beta = 0.21$. The two are competing explanations of how the seasonal response to
+  rain differs between districts; in the plane of the two spreads they are separate
+  clusters, and one lasting move from one to the other was seen in 6 chains of 1,500
+  iterations.
+- **Density.** The potential energy (minus the log density on the sampler's scale) has
+  median 346 in B and 357 in A. B is locally denser; this does not say which region
+  holds more probability, since that depends also on their volumes.
+- **Does it matter?** Climatological $R_0$ by district, 40 draws per region (5%, 50%,
+  95%): Chikwawa 5.9, 8.4, 12.9 in A against 1.7, 2.1, 9.5 in B; Balaka 3.0 against 2.2;
+  Chiradzulu 2.6 against 1.7; Blantyre 3.2 against 2.6; Chitipa 4.5 against 4.7. Every
+  value is above 1 in both regions, but how far above, hence the effort an
+  intervention needs, depends on the region.
+- **Duration of infection and reporting.** In every chain $\log(1/r)$ and
+  $\mu_{\operatorname{logit}\rho}$ are correlated (0.74-0.89): the $(r, \rho)$ ridge of
+  Ntcheu is there. Pooling the five districts pulls $1/r$ down to 35 days [25, 49] in A
+  and 57 days [37, 82] in B, 3.4 and 2.3 prior standard deviations below the prior
+  median of 160 days (Ntcheu alone: 177), with district reporting fractions of 3-5%
+  (A) and 5-9% (B).
+- **Other suspects.** Within each chain, $\phi$ and $\sigma_{\text{year}}$ are correlated
+  at $-0.24$ to $-0.43$, and $\mu_{\log g}$ and $\mu_{\log\tau}$ at 0.06-0.23 (0.68 only in
+  the chain that visits both regions). The 14 divergent transitions all fall in A,
+  spread over the range of $s_{\log\tau}$ (their ranks among the draws of A go from
+  0.08 to 0.99), not at a funnel neck.
+
+So the hierarchical model as specified has two ways of explaining the same data that
+the sampler does not move between, and a conflict between the data and the prior on
+the duration of infection. Neither is a matter of tuning NUTS.
 
 ## References
 

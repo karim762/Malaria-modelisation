@@ -1,0 +1,44 @@
+{
+  "machine": "arm64",
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "cpu_count": 8,
+  "timing": [
+    {
+      "districts": 1,
+      "dimension": 44,
+      "compile_s": 4.8,
+      "value_and_grad_ms_median": 19.6,
+      "per_district_ms": 19.6
+    },
+    {
+      "districts": 5,
+      "dimension": 144,
+      "compile_s": 8.3,
+      "value_and_grad_ms_median": 107.2,
+      "per_district_ms": 21.4
+    },
+    {
+      "districts": 27,
+      "dimension": 694,
+      "compile_s": 10.6,
+      "value_and_grad_ms_median": 563.0,
+      "per_district_ms": 20.9
+    }
+  ],
+  "accuracy_at_prior_draws_27_districts": {
+    "draws": 10,
+    "draws_tried": 10,
+    "16_vs_128": {
+      "max_abs_log_m_median": 0.0027480354226114834,
+      "max_abs_log_m_max": 0.014122654569433735,
+      "grad_rel_median": 2.745189438210261e-05,
+      "grad_rel_max": 0.0002772361319616271
+    },
+    "32_vs_128": {
+      "max_abs_log_m_median": 0.0004964750684131047,
+      "max_abs_log_m_max": 0.004693837052053951,
+      "grad_rel_median": 6.508620244010355e-06,
+      "grad_rel_max": 8.565792845649723e-05
+    }
+  }
+}

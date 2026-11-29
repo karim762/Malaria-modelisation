@@ -1,0 +1,35 @@
+{
+  "machine": "MacBook Air M2, 8 GB, macOS 15.6.1",
+  "districts": 27,
+  "minutes": 20,
+  "one_worker": {
+    "first_5_min": {
+      "median_seconds_per_evaluation": [
+        0.5598
+      ],
+      "evaluations_per_second_all_workers": 1.787
+    },
+    "last_5_min": {
+      "median_seconds_per_evaluation": [
+        0.5584
+      ],
+      "evaluations_per_second_all_workers": 1.79
+    }
+  },
+  "two_workers": {
+    "first_5_min": {
+      "median_seconds_per_evaluation": [
+        0.616,
+        0.616
+      ],
+      "evaluations_per_second_all_workers": 3.24
+    },
+    "last_5_min": {
+      "median_seconds_per_evaluation": [
+        0.6165,
+        0.6167
+      ],
+      "evaluations_per_second_all_workers": 3.237
+    }
+  }
+}

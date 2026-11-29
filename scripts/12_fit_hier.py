@@ -63,8 +63,10 @@ def versions() -> dict:
     try:
         out["git_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
                                            capture_output=True).stdout.strip()
-        out["git_dirty"] = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
-                                               text=True, capture_output=True).stdout.strip())
+        # tracked files only: logs and results written next to the code do not count
+        out["git_dirty"] = bool(subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True,
+            capture_output=True).stdout.strip())
     except OSError:
         out["git_commit"] = None
     return out

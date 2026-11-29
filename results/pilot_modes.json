@@ -1,0 +1,446 @@
+{
+  "districts": [
+    "Balaka",
+    "Blantyre",
+    "Chikwawa",
+    "Chiradzulu",
+    "Chitipa"
+  ],
+  "region_B_definition": "mu_log_tau > 2.8",
+  "share_B": {
+    "pilot_diag 0": {
+      "warmup_after_300": 0.06571428571428571,
+      "kept": 0.06
+    },
+    "pilot_diag 1": {
+      "warmup_after_300": 0.07285714285714286,
+      "kept": 0.05
+    },
+    "pilot_blocks 0": {
+      "warmup_after_300": 0.08285714285714285,
+      "kept": 0.078
+    },
+    "pilot_blocks 1": {
+      "warmup_after_300": 0.04428571428571428,
+      "kept": 0.056
+    },
+    "pilot_merged 0": {
+      "warmup_after_300": 0.055714285714285716,
+      "kept": 0.048
+    },
+    "pilot_merged 1": {
+      "warmup_after_300": 0.92,
+      "kept": 0.608
+    }
+  },
+  "correlations_within_chain": {
+    "pilot_diag 0": {
+      "phi~sigma_year": -0.317,
+      "mu_log_g~mu_log_tau": 0.166,
+      "log_inv_r~mu_logit_rho": 0.76
+    },
+    "pilot_diag 1": {
+      "phi~sigma_year": -0.358,
+      "mu_log_g~mu_log_tau": 0.129,
+      "log_inv_r~mu_logit_rho": 0.736
+    },
+    "pilot_blocks 0": {
+      "phi~sigma_year": -0.432,
+      "mu_log_g~mu_log_tau": 0.059,
+      "log_inv_r~mu_logit_rho": 0.791
+    },
+    "pilot_blocks 1": {
+      "phi~sigma_year": -0.243,
+      "mu_log_g~mu_log_tau": 0.23,
+      "log_inv_r~mu_logit_rho": 0.786
+    },
+    "pilot_merged 0": {
+      "phi~sigma_year": -0.363,
+      "mu_log_g~mu_log_tau": 0.197,
+      "log_inv_r~mu_logit_rho": 0.796
+    },
+    "pilot_merged 1": {
+      "phi~sigma_year": -0.304,
+      "mu_log_g~mu_log_tau": 0.678,
+      "log_inv_r~mu_logit_rho": 0.891
+    }
+  },
+  "n_draws": {
+    "A": 2500,
+    "B": 304
+  },
+  "potential_energy": {
+    "A_q05_q50_q95": [
+      335.363,
+      357.13,
+      378.798
+    ],
+    "B_q05_q50_q95": [
+      321.616,
+      346.02,
+      369.176
+    ],
+    "merged_chain1_outside_B": [
+      337.807,
+      354.386,
+      379.785
+    ]
+  },
+  "global_medians": {
+    "log_alpha": {
+      "A": -1.609,
+      "B": -1.958
+    },
+    "log_inv_r": {
+      "A": 3.562,
+      "B": 4.051
+    },
+    "D": {
+      "A": 115.036,
+      "B": 114.349
+    },
+    "delay": {
+      "A": 16.422,
+      "B": 16.374
+    },
+    "sigma_year": {
+      "A": 0.454,
+      "B": 0.48
+    },
+    "phi": {
+      "A": 0.785,
+      "B": 0.696
+    },
+    "nu_m1": {
+      "A": 4.051,
+      "B": 3.559
+    },
+    "mu_log_R_ref": {
+      "A": 2.338,
+      "B": 1.773
+    },
+    "mu_log_g": {
+      "A": -2.751,
+      "B": -2.047
+    },
+    "mu_beta": {
+      "A": 0.977,
+      "B": 0.802
+    },
+    "mu_log_tau": {
+      "A": 2.311,
+      "B": 3.291
+    },
+    "mu_logit_rho": {
+      "A": -3.091,
+      "B": -2.452
+    },
+    "mu_log_sigma": {
+      "A": -1.496,
+      "B": -1.524
+    },
+    "s_log_R_ref": {
+      "A": 0.589,
+      "B": 0.755
+    },
+    "s_log_g": {
+      "A": 0.547,
+      "B": 0.195
+    },
+    "s_beta": {
+      "A": 0.604,
+      "B": 0.21
+    },
+    "s_log_tau": {
+      "A": 0.19,
+      "B": 0.568
+    },
+    "s_logit_rho": {
+      "A": 0.257,
+      "B": 0.335
+    },
+    "s_log_sigma": {
+      "A": 0.245,
+      "B": 0.24
+    }
+  },
+  "divergences": [
+    {
+      "run": "pilot_diag",
+      "chain": 0,
+      "draw": 29,
+      "mu_log_tau": 2.072,
+      "s_log_tau": 0.327,
+      "s_log_g": 0.5,
+      "s_beta": 0.676,
+      "s_logit_rho": 0.467,
+      "s_log_R_ref": 1.18,
+      "log_inv_r": 3.716
+    },
+    {
+      "run": "pilot_diag",
+      "chain": 1,
+      "draw": 31,
+      "mu_log_tau": 1.866,
+      "s_log_tau": 0.153,
+      "s_log_g": 0.727,
+      "s_beta": 0.573,
+      "s_logit_rho": 0.094,
+      "s_log_R_ref": 0.319,
+      "log_inv_r": 3.582
+    },
+    {
+      "run": "pilot_diag",
+      "chain": 1,
+      "draw": 158,
+      "mu_log_tau": 2.734,
+      "s_log_tau": 0.634,
+      "s_log_g": 0.785,
+      "s_beta": 0.589,
+      "s_logit_rho": 0.478,
+      "s_log_R_ref": 1.066,
+      "log_inv_r": 3.699
+    },
+    {
+      "run": "pilot_diag",
+      "chain": 1,
+      "draw": 387,
+      "mu_log_tau": 2.432,
+      "s_log_tau": 0.156,
+      "s_log_g": 0.839,
+      "s_beta": 0.425,
+      "s_logit_rho": 0.58,
+      "s_log_R_ref": 0.356,
+      "log_inv_r": 3.905
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 9,
+      "mu_log_tau": 2.002,
+      "s_log_tau": 0.257,
+      "s_log_g": 0.564,
+      "s_beta": 0.738,
+      "s_logit_rho": 0.111,
+      "s_log_R_ref": 0.789,
+      "log_inv_r": 3.771
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 32,
+      "mu_log_tau": 1.609,
+      "s_log_tau": 0.024,
+      "s_log_g": 0.641,
+      "s_beta": 0.596,
+      "s_logit_rho": 0.403,
+      "s_log_R_ref": 0.856,
+      "log_inv_r": 3.754
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 45,
+      "mu_log_tau": 2.228,
+      "s_log_tau": 0.258,
+      "s_log_g": 0.474,
+      "s_beta": 0.61,
+      "s_logit_rho": 0.167,
+      "s_log_R_ref": 1.049,
+      "log_inv_r": 3.573
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 67,
+      "mu_log_tau": 3.16,
+      "s_log_tau": 0.481,
+      "s_log_g": 0.522,
+      "s_beta": 0.412,
+      "s_logit_rho": 0.193,
+      "s_log_R_ref": 0.842,
+      "log_inv_r": 4.038
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 254,
+      "mu_log_tau": 2.014,
+      "s_log_tau": 0.192,
+      "s_log_g": 0.595,
+      "s_beta": 0.694,
+      "s_logit_rho": 0.199,
+      "s_log_R_ref": 0.625,
+      "log_inv_r": 3.734
+    },
+    {
+      "run": "pilot_blocks",
+      "chain": 0,
+      "draw": 270,
+      "mu_log_tau": 2.345,
+      "s_log_tau": 0.223,
+      "s_log_g": 0.453,
+      "s_beta": 0.487,
+      "s_logit_rho": 0.215,
+      "s_log_R_ref": 0.422,
+      "log_inv_r": 3.556
+    },
+    {
+      "run": "pilot_merged",
+      "chain": 0,
+      "draw": 107,
+      "mu_log_tau": 1.823,
+      "s_log_tau": 0.177,
+      "s_log_g": 0.521,
+      "s_beta": 0.457,
+      "s_logit_rho": 0.176,
+      "s_log_R_ref": 1.149,
+      "log_inv_r": 3.441
+    },
+    {
+      "run": "pilot_merged",
+      "chain": 0,
+      "draw": 125,
+      "mu_log_tau": 2.782,
+      "s_log_tau": 0.129,
+      "s_log_g": 0.463,
+      "s_beta": 0.508,
+      "s_logit_rho": 0.338,
+      "s_log_R_ref": 0.874,
+      "log_inv_r": 3.223
+    },
+    {
+      "run": "pilot_merged",
+      "chain": 0,
+      "draw": 207,
+      "mu_log_tau": 1.759,
+      "s_log_tau": 0.143,
+      "s_log_g": 0.523,
+      "s_beta": 0.485,
+      "s_logit_rho": 0.592,
+      "s_log_R_ref": 1.15,
+      "log_inv_r": 3.81
+    },
+    {
+      "run": "pilot_merged",
+      "chain": 0,
+      "draw": 475,
+      "mu_log_tau": 2.577,
+      "s_log_tau": 0.733,
+      "s_log_g": 0.572,
+      "s_beta": 0.478,
+      "s_logit_rho": 0.152,
+      "s_log_R_ref": 1.007,
+      "log_inv_r": 3.442
+    }
+  ],
+  "divergences_s_log_tau_rank_in_A": [
+    0.765,
+    0.412,
+    0.979,
+    0.417,
+    0.643,
+    0.079,
+    0.645,
+    0.921,
+    0.505,
+    0.579,
+    0.475,
+    0.355,
+    0.385,
+    0.99
+  ],
+  "climatological_r0": {
+    "Balaka": {
+      "A": [
+        2.279,
+        2.979,
+        4.825
+      ],
+      "B": [
+        1.719,
+        2.223,
+        3.186
+      ]
+    },
+    "Blantyre": {
+      "A": [
+        2.313,
+        3.176,
+        5.077
+      ],
+      "B": [
+        1.996,
+        2.611,
+        3.937
+      ]
+    },
+    "Chikwawa": {
+      "A": [
+        5.867,
+        8.36,
+        12.923
+      ],
+      "B": [
+        1.718,
+        2.073,
+        9.501
+      ]
+    },
+    "Chiradzulu": {
+      "A": [
+        1.627,
+        2.582,
+        3.593
+      ],
+      "B": [
+        1.398,
+        1.725,
+        2.733
+      ]
+    },
+    "Chitipa": {
+      "A": [
+        3.327,
+        4.486,
+        6.654
+      ],
+      "B": [
+        3.107,
+        4.689,
+        7.394
+      ]
+    }
+  },
+  "inv_r_days": {
+    "A": [
+      24.692,
+      35.234,
+      48.997
+    ],
+    "B": [
+      37.477,
+      57.482,
+      81.752
+    ],
+    "prior_median": 160.0,
+    "prior_sd_from_centre_A": 3.36,
+    "prior_sd_from_centre_B": 2.27
+  },
+  "rho_district_medians": {
+    "A": [
+      0.051,
+      0.045,
+      0.041,
+      0.044,
+      0.032
+    ],
+    "B": [
+      0.091,
+      0.07,
+      0.094,
+      0.09,
+      0.048
+    ]
+  }
+}

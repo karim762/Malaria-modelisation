@@ -1,0 +1,95 @@
+[
+  {
+    "run": "pilot_diag",
+    "mass": "diag",
+    "centred": "",
+    "districts": 5,
+    "chains": 2,
+    "draws_per_chain": 500,
+    "all_chains_finished": true,
+    "max_rhat_globals": 1.008542295907847,
+    "min_ess_bulk_globals": 195.37285516256864,
+    "min_ess_tail_globals": 249.24384330085806,
+    "max_rhat_all": 1.0156295655113075,
+    "min_ess_bulk_all": 195.37285516256864,
+    "min_ess_tail_all": 241.1988830074339,
+    "divergences": 4,
+    "ebfmi": [
+      0.683,
+      0.579
+    ],
+    "mean_leapfrog_steps": 120.459,
+    "share_at_depth_limit": 0.0,
+    "hours_sampling": 3.477513520783848,
+    "hours_total": 10.343639705710942,
+    "ess_bulk_per_second_sampling": 0.015606046452674951,
+    "ess_bulk_per_second_total": 0.005246725436037203,
+    "lowest_ess_globals": [
+      "phi",
+      "sigma_year",
+      "s_logit_rho"
+    ]
+  },
+  {
+    "run": "pilot_blocks",
+    "mass": "blocks",
+    "centred": "",
+    "districts": 5,
+    "chains": 2,
+    "draws_per_chain": 500,
+    "all_chains_finished": true,
+    "max_rhat_globals": 1.0180565018376424,
+    "min_ess_bulk_globals": 123.01575273932619,
+    "min_ess_tail_globals": 56.48039694026273,
+    "max_rhat_all": 1.0180565018376424,
+    "min_ess_bulk_all": 123.01575273932619,
+    "min_ess_tail_all": 56.48039694026273,
+    "divergences": 6,
+    "ebfmi": [
+      0.507,
+      0.709
+    ],
+    "mean_leapfrog_steps": 91.47,
+    "share_at_depth_limit": 0.0,
+    "hours_sampling": 2.6351788478427465,
+    "hours_total": 10.6026355237431,
+    "ess_bulk_per_second_sampling": 0.012967257404773218,
+    "ess_bulk_per_second_total": 0.003222881928843956,
+    "lowest_ess_globals": [
+      "phi",
+      "s_log_R_ref",
+      "sigma_year"
+    ]
+  },
+  {
+    "run": "pilot_merged",
+    "mass": "merged",
+    "centred": "",
+    "districts": 5,
+    "chains": 2,
+    "draws_per_chain": 500,
+    "all_chains_finished": true,
+    "max_rhat_globals": 1.4533087623179577,
+    "min_ess_bulk_globals": 3.984160825293525,
+    "min_ess_tail_globals": 7.643677594411562,
+    "max_rhat_all": 1.4533087623179577,
+    "min_ess_bulk_all": 3.984160825293525,
+    "min_ess_tail_all": 7.179779870631104,
+    "divergences": 4,
+    "ebfmi": [
+      0.627,
+      0.528
+    ],
+    "mean_leapfrog_steps": 95.054,
+    "share_at_depth_limit": 0.001,
+    "hours_sampling": 2.752177233563529,
+    "hours_total": 9.942285146978167,
+    "ess_bulk_per_second_sampling": 0.00040212211875844154,
+    "ess_bulk_per_second_total": 0.00011131357871944396,
+    "lowest_ess_globals": [
+      "mu_log_tau",
+      "s_log_tau",
+      "mu_log_g"
+    ]
+  }
+]

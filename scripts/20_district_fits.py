@@ -112,11 +112,13 @@ def fit_district(name, panel, setting, start, rng, medians=None):
             break
     z = unravel(jnp.asarray(x))
     vals = constrain_fn(model, (d,), {}, z, return_deterministic=True)
-    th = fit.theta_from(*(float(vals[k]) if k in vals else float(med[k])
+    # Conditioned sites are not returned by constrain_fn: take them from the
+    # values the model was conditioned on, including 1/r of the setting, so that
+    # lam is computed with the same r as in the fit.
+    cur = {**med, **({"log_inv_r": np.log(SETTINGS[setting])} if SETTINGS[setting] else {})}
+    th = fit.theta_from(*(float(vals[k]) if k in vals else float(cur[k])
                           for k in ("log_alpha", "log_R_ref", "log_g", "log_inv_r", "D", "beta",
                                     "log_tau")), d.temp_ref)
-    if SETTINGS[setting] is not None:
-        th = th._replace(r=1.0 / SETTINGS[setting])
     th = fm.Theta(*(float(v) for v in th))
     r0 = fm.climatological_r0(th, np.asarray(d.clim_days), np.asarray(d.clim_z),
                               np.asarray(d.clim_temp), h=1.0)

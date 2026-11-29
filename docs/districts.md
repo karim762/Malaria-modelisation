@@ -53,49 +53,52 @@ unchanged.
 
 | district | $R_{\text{ref}}$ | $\beta$ | $\tau$ (days) | $\rho$ | $\sigma$ | $R_0$, $1/r$ = 177 d | 90 d | 300 d |
 |---|---|---|---|---|---|---|---|---|
-| Chitipa | 25.10 | 0.86 | 9.7 | 0.13 | 0.26 | 5.66 | 3.63 | 8.14 |
-| Lilongwe | 14.44 | 0.66 | 21.6 | 0.11 | 0.21 | 4.05 | 2.30 | 6.54 |
-| Mulanje | 12.20 | 0.62 | 19.3 | 0.20 | 0.25 | 3.68 | 2.33 | 5.52 |
-| Ntchisi | 11.25 | 0.58 | 9.0 | 0.25 | 0.29 | 3.55 | 2.25 | 4.96 |
-| NkhataBay | 8.27 | 0.12 | 8.7 | 0.45 | 0.15 | 2.88 | 0.93 | 4.57 |
-| Dedza | 7.10 | 0.63 | 8.5 | 0.18 | 0.22 | 2.85 | 1.83 | 4.37 |
-| Mwanza | 7.18 | 0.49 | 32.2 | 0.39 | 0.29 | 2.75 | 1.97 | 4.17 |
-| Rumphi | 6.60 | 0.57 | 4.0 | 0.29 | 0.23 | 2.72 | 3.01 | 4.04 |
-| Zomba | 5.49 | 0.46 | 19.6 | 0.22 | 0.20 | 2.42 | 2.14 | 3.63 |
-| Mzimba | 5.14 | 0.62 | 18.8 | 0.18 | 0.20 | 2.40 | 1.44 | 3.74 |
-| Dowa | 5.21 | 0.48 | 10.4 | 0.23 | 0.26 | 2.37 | 1.47 | 3.67 |
-| Mchinji | 5.06 | 0.54 | 21.3 | 0.26 | 0.25 | 2.35 | 1.42 | 3.78 |
-| Ntcheu | 4.85 | 0.59 | 27.3 | 0.27 | 0.21 | 2.31 | 1.37 | 3.59 |
-| Blantyre | 4.35 | 0.43 | 29.8 | 0.22 | 0.18 | 2.14 | 1.38 | 3.06 |
-| Phalombe | 3.72 | 0.41 | 16.7 | 0.23 | 0.22 | 1.98 | 1.29 | 2.86 |
-| Chikwawa | 3.46 | 0.73 | 60.2 | 0.30 | 0.25 | 1.93 | 1.07 | 2.93 |
-| Neno | 3.30 | 0.36 | 14.6 | 0.59 | 0.23 | 1.85 | 2.38 | 3.06 |
-| Kasungu | 2.59 | 0.52 | 17.1 | 0.28 | 0.28 | 1.68 | 1.12 | 2.41 |
-| Thyolo | 2.63 | 0.39 | 5.6 | 0.22 | 0.24 | 1.66 | 1.14 | 2.26 |
-| Balaka | 2.47 | 0.45 | 16.6 | 0.36 | 0.27 | 1.62 | 1.10 | 2.38 |
-| Nkhotakota | 2.56 | -0.04 | 12.3 | 0.60 | 0.22 | 1.60 | 0.96 | 2.67 |
-| Chiradzulu | 2.16 | 0.67 | 19.7 | 0.27 | 0.34 | 1.57 | 1.01 | 2.45 |
-| Machinga | 2.38 | 0.28 | 11.3 | 0.37 | 0.22 | 1.56 | 1.14 | 2.16 |
-| Salima | 2.35 | 0.28 | 10.6 | 0.52 | 0.28 | 1.55 | 1.02 | 2.43 |
-| Karonga | 2.26 | 0.15 | 10.7 | 0.44 | 0.25 | 1.51 | 0.96 | 2.26 |
-| Mangochi | 1.93 | 0.23 | 14.6 | 0.42 | 0.19 | 1.40 | 0.99 | 1.98 |
-| Nsanje | 1.79 | 0.24 | 24.6 | 0.60 | 0.23 | 1.35 | 0.86 | 2.04 |
+| Chitipa | 25.10 | 0.86 | 9.7 | 0.13 | 0.26 | 5.66 | 5.09 | 6.25 |
+| Lilongwe | 14.44 | 0.66 | 21.6 | 0.11 | 0.21 | 4.05 | 3.23 | 5.02 |
+| Mulanje | 12.20 | 0.62 | 19.3 | 0.20 | 0.25 | 3.68 | 3.27 | 4.24 |
+| Ntchisi | 11.25 | 0.58 | 9.0 | 0.25 | 0.29 | 3.55 | 3.16 | 3.81 |
+| NkhataBay | 8.27 | 0.12 | 8.7 | 0.45 | 0.15 | 2.88 | 1.31 | 3.51 |
+| Dedza | 7.10 | 0.63 | 8.5 | 0.18 | 0.22 | 2.85 | 2.57 | 3.36 |
+| Mwanza | 7.18 | 0.49 | 32.2 | 0.39 | 0.29 | 2.75 | 2.77 | 3.20 |
+| Rumphi | 6.60 | 0.57 | 4.0 | 0.29 | 0.23 | 2.72 | 4.23 | 3.11 |
+| Zomba | 5.49 | 0.46 | 19.6 | 0.22 | 0.20 | 2.42 | 3.00 | 2.79 |
+| Mzimba | 5.14 | 0.62 | 18.8 | 0.18 | 0.20 | 2.40 | 2.02 | 2.87 |
+| Dowa | 5.21 | 0.48 | 10.4 | 0.23 | 0.26 | 2.37 | 2.06 | 2.82 |
+| Mchinji | 5.06 | 0.54 | 21.3 | 0.26 | 0.25 | 2.35 | 1.99 | 2.90 |
+| Ntcheu | 4.85 | 0.59 | 27.3 | 0.27 | 0.21 | 2.31 | 1.92 | 2.75 |
+| Blantyre | 4.35 | 0.43 | 29.8 | 0.22 | 0.18 | 2.14 | 1.93 | 2.35 |
+| Phalombe | 3.72 | 0.41 | 16.7 | 0.23 | 0.22 | 1.98 | 1.80 | 2.20 |
+| Chikwawa | 3.46 | 0.73 | 60.2 | 0.30 | 0.25 | 1.93 | 1.50 | 2.25 |
+| Neno | 3.30 | 0.36 | 14.6 | 0.59 | 0.23 | 1.85 | 3.34 | 2.35 |
+| Kasungu | 2.59 | 0.52 | 17.1 | 0.28 | 0.28 | 1.68 | 1.56 | 1.85 |
+| Thyolo | 2.63 | 0.39 | 5.6 | 0.22 | 0.24 | 1.66 | 1.60 | 1.74 |
+| Balaka | 2.47 | 0.45 | 16.6 | 0.36 | 0.27 | 1.62 | 1.55 | 1.83 |
+| Nkhotakota | 2.56 | -0.04 | 12.3 | 0.60 | 0.22 | 1.60 | 1.34 | 2.05 |
+| Chiradzulu | 2.16 | 0.67 | 19.7 | 0.27 | 0.34 | 1.57 | 1.42 | 1.88 |
+| Machinga | 2.38 | 0.28 | 11.3 | 0.37 | 0.22 | 1.56 | 1.59 | 1.66 |
+| Salima | 2.35 | 0.28 | 10.6 | 0.52 | 0.28 | 1.55 | 1.43 | 1.87 |
+| Karonga | 2.26 | 0.15 | 10.7 | 0.44 | 0.25 | 1.51 | 1.35 | 1.73 |
+| Mangochi | 1.93 | 0.23 | 14.6 | 0.42 | 0.19 | 1.40 | 1.38 | 1.52 |
+| Nsanje | 1.79 | 0.24 | 24.6 | 0.60 | 0.23 | 1.35 | 1.20 | 1.57 |
 
 (`figures/r0_districts.png`; map in `figures/r0_map.png`, district boundaries from
 GADM 4.1, not redistributed.)
 
-- **Threshold.** With $1/r$ = 177 or 300 days, every district has $R_0 \gt 1$
-  (median 2.14, range 1.35-5.66 at 177 days). With $1/r$ = 90 days, five districts fall
-  below 1: Nsanje (0.86), Nkhata Bay (0.93), Karonga (0.96), Nkhotakota (0.96) and
-  Mangochi (0.99), and two more are within 0.02 of it. Whether these low-transmission
-  districts are above threshold therefore depends on the duration of infection, which
-  the data do not determine (`docs/inference.md`, Section 10).
-- **Sensitivity.** Across districts, $R_0$ at 90 days is 0.32 to 1.29 times its value at
-  177 days (median 0.64); at 300 days, 1.36 to 1.67 times (median 1.51). The ranking
-  is stable from 177 to 300 days (Spearman correlation 0.97) and less so at 90 days
-  (0.76). This is larger than for Ntcheu alone, where $R_{\text{ref}}$ barely moved
-  along the $(r, \rho)$ ridge: there the mosquito parameters adjusted with $r$, here
-  they are fixed.
+- **Correction.** A first version of this table gave lower values at 90 days (five
+  districts below 1) and higher values at 300 days: $R_0$ was computed with the new
+  $r$ but with the emergence rate $\lambda$ of the 177-day setting, so that it did not
+  correspond to the fitted model. The modes themselves were right; only $R_0$ is
+  recomputed here.
+- **Threshold.** Every district has $R_0 \gt 1$ for each of the three durations of
+  infection: median 2.14, range 1.35-5.66 at 177 days; lowest value 1.20 (Nsanje) at
+  90 days and 1.52 (Mangochi) at 300 days.
+- **Sensitivity.** Across districts, $R_0$ at 90 days is 0.45 to 1.80 times its value at
+  177 days (median 0.90); at 300 days, 1.05 to 1.28 times (median 1.16). The largest
+  changes at 90 days are in Nkhata Bay (0.45 times), Neno (1.80) and Rumphi (1.56),
+  where the reporting fraction and the rainfall effect shift most when $1/r$ changes
+  (Neno: $\rho$ from 0.59 to 0.21 and $\beta$ from 0.36 to 0.93). The ranking is
+  stable from 177 to 300 days (Spearman correlation 0.97) and less so at 90 days
+  (0.76).
 - **Reporting and transmission.** Within a district, the level of reported cases fixes
   roughly the product of the reporting fraction and the prevalence, and the prevalence
   increases with $R_0$; across districts, $R_0$ and $\rho$ at the mode have a rank

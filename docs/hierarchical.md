@@ -292,6 +292,75 @@ So the hierarchical model as specified has two ways of explaining the same data 
 the sampler does not move between, and a conflict between the data and the prior on
 the duration of infection. Neither is a matter of tuning NUTS.
 
+## 7. Posterior modes of the hierarchical model: what did not work
+
+Running NUTS on the 27 districts was out of reach on the computer available
+(Section 4), so the posterior mode (MAP) was tried as a first estimate
+(`scripts/18_map_hier.py`, `scripts/19_map_results.py`, `results/map_hier.json`). The
+log posterior density on the sampler's unconstrained scale was maximised with
+L-BFGS (16 then 32 ETDRK4 steps per month), from the prior median and from the
+medians of regions A and B of the pilot (Section 6) for the global parameters, with
+$g$ by district (as in the pilot) or common to all districts, the latter being the
+modelling assumption adopted after the pilot: the mosquito death rate is taken to
+be the same everywhere, not established to be.
+
+| variant | start | log density | $1/r$ (days) | $g$ (per day) | $R_{\text{ref}}$ across districts | $\rho$ across districts | $\tau$ across districts (days) | $\sigma_{\text{year}}$ |
+|---|---|---|---|---|---|---|---|---|
+| $g$ common, non-centred | prior | -750.3 | 298 | 0.12 | 4.6-59 | 0.19-0.88 | 6-209 | 2.65 |
+| | B | -751.1 | 291 | 0.12 | 4.7-61 | 0.19-0.87 | 6-210 | 2.67 |
+| | A | -756.9 | 263 | 0.12 | 4.5-150 | 0.17-0.82 | 5-216 | 2.73 |
+| $g$ by district, non-centred | prior | -766.9 | 305 | 0.13 | 3.3-44 | 0.20-0.88 | 6-218 | 2.65 |
+| $g$ common, centred | B | -662.6 | 224 | 0.15 | 3.2-17 | 0.15-0.61 | 9-116 | 2.67 |
+| $g$ common, scales of region A fixed | A | -973.2 | 2.4 | 3.23 | 1.1-1.6 | 0.006-0.024 | 11-17 | 0.454 (fixed) |
+| $g$ common, scales of region B fixed | B, prior | -1036.2 | 56 | 0.30 | 1.7-9.3 | 0.04-0.20 | 7-49 | 0.480 (fixed) |
+
+None of these modes is a credible estimate:
+
+- **Free scales, non-centred form: the spreads inflate.** With
+  $\theta_i = \mu + s\,\eta_i$ and $\eta_i \sim \mathcal N(0, 1)$, a larger $s$ lets the
+  $\eta_i$ shrink towards 0 at no cost to the fit, so the mode pushes every scale up
+  until its half-normal prior stops it: $\sigma_{\text{year}} = 2.65$ against a prior
+  scale of 0.3, spreads between districts of 1.2-1.6 on the log or logit scale, and
+  district values far outside what the pilot posterior allowed (Section 6: spreads
+  0.19-0.76, $1/r$ of 35-57 days).
+- **Free scales, centred form: the spreads shrink.** In the centred form the density
+  of $\theta_i \sim \mathcal N(\mu, s^2)$ carries a factor $s^{-27}$ that grows without
+  bound as all districts approach one value. The mode found has smaller spreads and
+  a worse fit (log-likelihood -64.8 against -31.4). Its log density, 88 units higher,
+  is not comparable: it is a different coordinate system, and the mode of a density
+  is not invariant under a change of variables.
+- **Starts.** With free scales the three starts end at different modes, 0.8 to 6.7
+  units apart.
+- **Scales fixed at the pilot posterior medians.** With the scales fixed, centred and
+  non-centred forms have the same mode. With the scales of region B, two starts give
+  the same mode; it is plausible in most respects (mosquito lifetime 3.4 days, $1/r$
+  56 days) but puts the reporting delay at 23.4 days, near the upper bound of its
+  prior (25). With the scales of region A, the mode goes to a corner of the
+  $(r, \rho, g)$ ridge: mosquitoes living 7 hours, infections lasting 2.4 days,
+  0.6-2.4% of infections reported, every district barely above threshold
+  ($R_{\text{ref}}$ 1.1-1.6). This is 6 prior standard deviations from the prior of
+  $g$; the climatological $R_0$ cannot even be computed there, the periodic system
+  being too stiff for the monodromy step.
+
+The common cause is the identifiability problem met at every step: the duration
+of infection, the mosquito death rate, the reporting fraction and the level of
+transmission trade against each other along ridges. NUTS weighs the volume of each
+region and stays where the prior and the data together put probability; a mode
+follows the ridge to wherever the density is highest, which can be a corner the
+prior makes improbable. A side observation on the optimiser: at the mode with the
+scales of region B, the 32-step stage of L-BFGS stopped after one iteration with a
+largest gradient component of 0.91; along the gradient the log density changes by
+at most about $10^{-4}$ (a direction of curvature about $10^4$), and a few short
+gradient steps before restarting L-BFGS brought the gradient to $9 \times 10^{-4}$
+without changing the log density to two decimals.
+
+For the first version of the project, the district results therefore come from a
+simpler and better-posed estimate: the biology common to all districts is
+calibrated on the full NUTS posterior of Ntcheu, and each district is fitted alone
+(`docs/districts.md`). The hierarchical model, the fitting scripts and the pilot
+infrastructure are kept for a full posterior on all districts when more computing
+is available.
+
 ## References
 
 - Betancourt, M. and Girolami, M. (2015). Hamiltonian Monte Carlo for hierarchical

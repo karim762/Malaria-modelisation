@@ -1,0 +1,572 @@
+{
+  "common_parameters_fixed_at": {
+    "log_alpha": -2.4139748471077853,
+    "log_g": -2.4146460113565524,
+    "log_inv_r": 5.176321124076068,
+    "D": 113.12750408467174,
+    "delay": 14.893503994246394,
+    "phi": 0.6648757608750657,
+    "nu_m1": 10.066446727050089,
+    "sigma_year": 0.279558509646886
+  },
+  "districts": {
+    "Balaka": {
+      "R_ref": 2.4671,
+      "beta": 0.4536,
+      "tau_days": 16.5636,
+      "rho": 0.3581,
+      "sigma": 0.2732,
+      "climatological_r0": 1.6212,
+      "rmse_log": 0.3909,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.1039,
+      "r0_inv_r_300": 2.3772,
+      "prior_z": {
+        "R_ref": -1.67,
+        "beta": -0.09,
+        "tau_days": 0.28,
+        "rho": 0.8
+      }
+    },
+    "Blantyre": {
+      "R_ref": 4.3506,
+      "beta": 0.433,
+      "tau_days": 29.7604,
+      "rho": 0.2216,
+      "sigma": 0.1802,
+      "climatological_r0": 2.1369,
+      "rmse_log": 0.2452,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.3783,
+      "r0_inv_r_300": 3.0601,
+      "prior_z": {
+        "R_ref": -1.29,
+        "beta": -0.13,
+        "tau_days": 1.26,
+        "rho": 0.13
+      }
+    },
+    "Chikwawa": {
+      "R_ref": 3.4603,
+      "beta": 0.7273,
+      "tau_days": 60.1829,
+      "rho": 0.2973,
+      "sigma": 0.2525,
+      "climatological_r0": 1.9284,
+      "rmse_log": 0.3686,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.0688,
+      "r0_inv_r_300": 2.931,
+      "prior_z": {
+        "R_ref": -1.44,
+        "beta": 0.45,
+        "tau_days": 2.43,
+        "rho": 0.53
+      }
+    },
+    "Chiradzulu": {
+      "R_ref": 2.1602,
+      "beta": 0.6675,
+      "tau_days": 19.6757,
+      "rho": 0.2703,
+      "sigma": 0.3383,
+      "climatological_r0": 1.5698,
+      "rmse_log": 0.6055,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.0122,
+      "r0_inv_r_300": 2.4471,
+      "prior_z": {
+        "R_ref": -1.75,
+        "beta": 0.33,
+        "tau_days": 0.57,
+        "rho": 0.39
+      }
+    },
+    "Chitipa": {
+      "R_ref": 25.1003,
+      "beta": 0.863,
+      "tau_days": 9.7369,
+      "rho": 0.1301,
+      "sigma": 0.2556,
+      "climatological_r0": 5.664,
+      "rmse_log": 0.4123,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 3.6296,
+      "r0_inv_r_300": 8.139,
+      "prior_z": {
+        "R_ref": -0.12,
+        "beta": 0.73,
+        "tau_days": -0.61,
+        "rho": -0.51
+      }
+    },
+    "Dedza": {
+      "R_ref": 7.1038,
+      "beta": 0.6332,
+      "tau_days": 8.5058,
+      "rho": 0.1836,
+      "sigma": 0.2159,
+      "climatological_r0": 2.8459,
+      "rmse_log": 0.3861,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.8322,
+      "r0_inv_r_300": 4.3719,
+      "prior_z": {
+        "R_ref": -0.96,
+        "beta": 0.27,
+        "tau_days": -0.83,
+        "rho": -0.11
+      }
+    },
+    "Dowa": {
+      "R_ref": 5.213,
+      "beta": 0.4836,
+      "tau_days": 10.3576,
+      "rho": 0.2299,
+      "sigma": 0.2631,
+      "climatological_r0": 2.3738,
+      "rmse_log": 0.4567,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.469,
+      "r0_inv_r_300": 3.6746,
+      "prior_z": {
+        "R_ref": -1.17,
+        "beta": -0.03,
+        "tau_days": -0.5,
+        "rho": 0.18
+      }
+    },
+    "Karonga": {
+      "R_ref": 2.2646,
+      "beta": 0.1474,
+      "tau_days": 10.6552,
+      "rho": 0.4409,
+      "sigma": 0.2538,
+      "climatological_r0": 1.5102,
+      "rmse_log": 0.382,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 0.9643,
+      "r0_inv_r_300": 2.2551,
+      "prior_z": {
+        "R_ref": -1.72,
+        "beta": -0.71,
+        "tau_days": -0.46,
+        "rho": 1.15
+      }
+    },
+    "Kasungu": {
+      "R_ref": 2.5943,
+      "beta": 0.5222,
+      "tau_days": 17.0929,
+      "rho": 0.2788,
+      "sigma": 0.2815,
+      "climatological_r0": 1.6818,
+      "rmse_log": 0.4333,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.1152,
+      "r0_inv_r_300": 2.4112,
+      "prior_z": {
+        "R_ref": -1.63,
+        "beta": 0.04,
+        "tau_days": 0.33,
+        "rho": 0.44
+      }
+    },
+    "Lilongwe": {
+      "R_ref": 14.4353,
+      "beta": 0.6578,
+      "tau_days": 21.6041,
+      "rho": 0.1129,
+      "sigma": 0.2137,
+      "climatological_r0": 4.0497,
+      "rmse_log": 0.3633,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 2.3037,
+      "r0_inv_r_300": 6.5397,
+      "prior_z": {
+        "R_ref": -0.49,
+        "beta": 0.32,
+        "tau_days": 0.72,
+        "rho": -0.67
+      }
+    },
+    "Machinga": {
+      "R_ref": 2.3765,
+      "beta": 0.2786,
+      "tau_days": 11.3242,
+      "rho": 0.3687,
+      "sigma": 0.2182,
+      "climatological_r0": 1.561,
+      "rmse_log": 0.3168,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.135,
+      "r0_inv_r_300": 2.1584,
+      "prior_z": {
+        "R_ref": -1.69,
+        "beta": -0.44,
+        "tau_days": -0.35,
+        "rho": 0.85
+      }
+    },
+    "Mangochi": {
+      "R_ref": 1.9324,
+      "beta": 0.2331,
+      "tau_days": 14.5892,
+      "rho": 0.4209,
+      "sigma": 0.1924,
+      "climatological_r0": 1.4023,
+      "rmse_log": 0.2839,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 0.9855,
+      "r0_inv_r_300": 1.9829,
+      "prior_z": {
+        "R_ref": -1.83,
+        "beta": -0.53,
+        "tau_days": 0.07,
+        "rho": 1.07
+      }
+    },
+    "Mchinji": {
+      "R_ref": 5.0632,
+      "beta": 0.5449,
+      "tau_days": 21.3341,
+      "rho": 0.2597,
+      "sigma": 0.2542,
+      "climatological_r0": 2.3528,
+      "rmse_log": 0.4495,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.4154,
+      "r0_inv_r_300": 3.7807,
+      "prior_z": {
+        "R_ref": -1.19,
+        "beta": 0.09,
+        "tau_days": 0.7,
+        "rho": 0.34
+      }
+    },
+    "Mulanje": {
+      "R_ref": 12.2023,
+      "beta": 0.6165,
+      "tau_days": 19.334,
+      "rho": 0.1977,
+      "sigma": 0.2501,
+      "climatological_r0": 3.6819,
+      "rmse_log": 0.4962,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 2.3337,
+      "r0_inv_r_300": 5.5237,
+      "prior_z": {
+        "R_ref": -0.6,
+        "beta": 0.23,
+        "tau_days": 0.54,
+        "rho": -0.01
+      }
+    },
+    "Mwanza": {
+      "R_ref": 7.1827,
+      "beta": 0.4865,
+      "tau_days": 32.2068,
+      "rho": 0.3901,
+      "sigma": 0.2887,
+      "climatological_r0": 2.753,
+      "rmse_log": 0.4924,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.9722,
+      "r0_inv_r_300": 4.1664,
+      "prior_z": {
+        "R_ref": -0.95,
+        "beta": -0.03,
+        "tau_days": 1.39,
+        "rho": 0.94
+      }
+    },
+    "Mzimba": {
+      "R_ref": 5.1353,
+      "beta": 0.6246,
+      "tau_days": 18.7631,
+      "rho": 0.1797,
+      "sigma": 0.2041,
+      "climatological_r0": 2.4043,
+      "rmse_log": 0.321,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.4431,
+      "r0_inv_r_300": 3.7377,
+      "prior_z": {
+        "R_ref": -1.18,
+        "beta": 0.25,
+        "tau_days": 0.49,
+        "rho": -0.13
+      }
+    },
+    "Neno": {
+      "R_ref": 3.3023,
+      "beta": 0.3639,
+      "tau_days": 14.6485,
+      "rho": 0.5898,
+      "sigma": 0.2251,
+      "climatological_r0": 1.8537,
+      "rmse_log": 0.3366,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 2.3841,
+      "r0_inv_r_300": 3.0566,
+      "prior_z": {
+        "R_ref": -1.47,
+        "beta": -0.27,
+        "tau_days": 0.08,
+        "rho": 1.75
+      }
+    },
+    "NkhataBay": {
+      "R_ref": 8.271,
+      "beta": 0.1223,
+      "tau_days": 8.7374,
+      "rho": 0.4538,
+      "sigma": 0.1534,
+      "climatological_r0": 2.8827,
+      "rmse_log": 0.3175,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 0.9324,
+      "r0_inv_r_300": 4.5704,
+      "prior_z": {
+        "R_ref": -0.86,
+        "beta": -0.76,
+        "tau_days": -0.79,
+        "rho": 1.2
+      }
+    },
+    "Nkhotakota": {
+      "R_ref": 2.5616,
+      "beta": -0.0399,
+      "tau_days": 12.2648,
+      "rho": 0.6006,
+      "sigma": 0.2211,
+      "climatological_r0": 1.6011,
+      "rmse_log": 0.3163,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 0.9567,
+      "r0_inv_r_300": 2.6686,
+      "prior_z": {
+        "R_ref": -1.64,
+        "beta": -1.08,
+        "tau_days": -0.22,
+        "rho": 1.79
+      }
+    },
+    "Nsanje": {
+      "R_ref": 1.7913,
+      "beta": 0.2413,
+      "tau_days": 24.6423,
+      "rho": 0.5987,
+      "sigma": 0.232,
+      "climatological_r0": 1.348,
+      "rmse_log": 0.3127,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 0.8576,
+      "r0_inv_r_300": 2.0447,
+      "prior_z": {
+        "R_ref": -1.88,
+        "beta": -0.52,
+        "tau_days": 0.94,
+        "rho": 1.79
+      }
+    },
+    "Ntcheu": {
+      "R_ref": 4.8497,
+      "beta": 0.5936,
+      "tau_days": 27.3462,
+      "rho": 0.2687,
+      "sigma": 0.2143,
+      "climatological_r0": 2.3126,
+      "rmse_log": 0.3084,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.3723,
+      "r0_inv_r_300": 3.5851,
+      "prior_z": {
+        "R_ref": -1.21,
+        "beta": 0.19,
+        "tau_days": 1.12,
+        "rho": 0.39
+      }
+    },
+    "Ntchisi": {
+      "R_ref": 11.2511,
+      "beta": 0.5841,
+      "tau_days": 9.0177,
+      "rho": 0.2548,
+      "sigma": 0.2894,
+      "climatological_r0": 3.5538,
+      "rmse_log": 0.5286,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 2.2535,
+      "r0_inv_r_300": 4.959,
+      "prior_z": {
+        "R_ref": -0.65,
+        "beta": 0.17,
+        "tau_days": -0.73,
+        "rho": 0.31
+      }
+    },
+    "Phalombe": {
+      "R_ref": 3.7187,
+      "beta": 0.4128,
+      "tau_days": 16.7374,
+      "rho": 0.2271,
+      "sigma": 0.2182,
+      "climatological_r0": 1.9782,
+      "rmse_log": 0.3634,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.2863,
+      "r0_inv_r_300": 2.8647,
+      "prior_z": {
+        "R_ref": -1.39,
+        "beta": -0.17,
+        "tau_days": 0.3,
+        "rho": 0.16
+      }
+    },
+    "Rumphi": {
+      "R_ref": 6.6031,
+      "beta": 0.5735,
+      "tau_days": 4.0196,
+      "rho": 0.2854,
+      "sigma": 0.2345,
+      "climatological_r0": 2.7172,
+      "rmse_log": 0.4064,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 3.0143,
+      "r0_inv_r_300": 4.0428,
+      "prior_z": {
+        "R_ref": -1.01,
+        "beta": 0.15,
+        "tau_days": -2.08,
+        "rho": 0.47
+      }
+    },
+    "Salima": {
+      "R_ref": 2.3473,
+      "beta": 0.2782,
+      "tau_days": 10.5837,
+      "rho": 0.5158,
+      "sigma": 0.2815,
+      "climatological_r0": 1.553,
+      "rmse_log": 0.4195,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.0203,
+      "r0_inv_r_300": 2.4285,
+      "prior_z": {
+        "R_ref": -1.7,
+        "beta": -0.44,
+        "tau_days": -0.47,
+        "rho": 1.45
+      }
+    },
+    "Thyolo": {
+      "R_ref": 2.6332,
+      "beta": 0.3867,
+      "tau_days": 5.559,
+      "rho": 0.2178,
+      "sigma": 0.2402,
+      "climatological_r0": 1.6615,
+      "rmse_log": 0.3636,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 1.1417,
+      "r0_inv_r_300": 2.2615,
+      "prior_z": {
+        "R_ref": -1.62,
+        "beta": -0.23,
+        "tau_days": -1.54,
+        "rho": 0.11
+      }
+    },
+    "Zomba": {
+      "R_ref": 5.4931,
+      "beta": 0.4612,
+      "tau_days": 19.6088,
+      "rho": 0.2189,
+      "sigma": 0.1978,
+      "climatological_r0": 2.418,
+      "rmse_log": 0.3064,
+      "grad_max": 0.0,
+      "starts_log_density_gap": 0.0,
+      "starts_r0_gap": 0.0,
+      "r0_inv_r_90": 2.1384,
+      "r0_inv_r_300": 3.6344,
+      "prior_z": {
+        "R_ref": -1.13,
+        "beta": -0.08,
+        "tau_days": 0.56,
+        "rho": 0.11
+      }
+    }
+  },
+  "summary": {
+    "r0_min_median_max": [
+      1.348,
+      2.1369,
+      5.664
+    ],
+    "largest_relative_change_90_300": 1.262011308842405,
+    "largest_start_gap_log_density": 0.0,
+    "largest_grad_max": 0.0,
+    "districts_with_prior_z_above_2": {
+      "Chikwawa": {
+        "tau_days": 2.43
+      },
+      "Rumphi": {
+        "tau_days": -2.08
+      }
+    }
+  }
+}

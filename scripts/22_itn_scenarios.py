@@ -32,7 +32,7 @@ grid of exact computations (16 values of g per district and setting).
     python scripts/22_itn_scenarios.py summarise
 
 Needs the district fits (scripts/20_district_fits.py). Writes
-results/itn_scenarios.json and figures/itn_*.png.
+results/itn_scenarios.json, figures/itn_*.png and figures/readme_maps.png.
 """
 
 from __future__ import annotations
@@ -51,6 +51,7 @@ from scipy.interpolate import CubicSpline
 from malaria import fit
 from malaria import forced as fm
 from malaria import plotting as pl
+from malaria.itn import implied_g_without_nets, net_factors, threshold_use
 from malaria.data import load_panel
 from malaria.inputs import district_inputs
 
@@ -121,17 +122,6 @@ G_PLAUSIBLE_MIN = -np.log(0.98)
 USE_SCENARIOS = [0.7, 0.8, 0.9, 1.0]
 
 
-def net_factors(u, u_obs, phi_b, kill, repel, t_c, g):
-    """Relative factors for lam and alpha, and the new mosquito death rate."""
-    s = lambda v: 1 - phi_b * v * (kill + repel)
-    e = 1 - phi_b * (kill + repel)
-    s2 = lambda v: v * e ** 2 + 1 - v
-    f_lam = s(u) / s(u_obs)
-    f_prod = s2(u) / s2(u_obs)
-    g_new = g + (np.log1p(-phi_b * u_obs * kill) - np.log1p(-phi_b * u * kill)) / t_c
-    return f_lam, f_prod / f_lam, f_prod, g_new
-
-
 # ------------------------------------------------------------- the fits
 def district_theta(name, panel, setting, med):
     d = fit.make_data(district_inputs(panel, name, lag=0), constant_temperature=True)
@@ -141,10 +131,10 @@ def district_theta(name, panel, setting, med):
         res = a if a["log_density"] >= b["log_density"] else b
     else:
         res = json.loads((FITS / f"{name}_{setting}_median.json").read_text())
-    log_inv_r = med["log_inv_r"] if SETTINGS[setting] is None else np.log(SETTINGS[setting])
-    th = fit.theta_from(med["log_alpha"], np.log(res["R_ref"]), med["log_g"], log_inv_r,
-                        med["D"], res["beta"], np.log(res["tau_days"]), d.temp_ref)
-    return fm.Theta(*(float(v) for v in th)), d, res
+    fixed = {**med, **({"log_inv_r": np.log(SETTINGS[setting])} if SETTINGS[setting] else {})}
+    values = {"log_R_ref": np.log(res["R_ref"]), "beta": res["beta"],
+              "log_tau": np.log(res["tau_days"])}
+    return fit.theta_at_mode(values, fixed, d.temp_ref), d, res
 
 
 def r0(th, d):
@@ -193,20 +183,6 @@ def r0_of_use(curve, u, u_obs, phi_b, kill, repel, t_c, g):
     return curve(g_new) * np.sqrt(f_prod)
 
 
-def threshold_use(curve, u_obs, phi_b, kill, repel, t_c, g):
-    """Smallest use u in [u_obs, 1] with R0 < 1; NaN if not reached."""
-    f = lambda u: r0_of_use(curve, u, u_obs, phi_b, kill, repel, t_c, g) - 1
-    if f(u_obs) < 0:
-        return u_obs
-    if f(1.0) > 0:
-        return float("nan")
-    lo, hi = u_obs, 1.0
-    for _ in range(60):
-        mid = 0.5 * (lo + hi)
-        lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
-    return 0.5 * (lo + hi)
-
-
 @jax.jit
 def long_run_incidence(th_base, th_new, days, z, temp):
     """Annual infections per person, year by year, over 40 climatological years
@@ -244,7 +220,7 @@ def summarise() -> None:
         for phi_b in (0.6, 0.79, 0.9):
             for t_c in (2.0, 3.0, 4.0):
                 for reg, u_obs in observed_use().items():
-                    g0 = g_fit + np.log1p(-phi_b * u_obs * kr["kill"]) / t_c
+                    g0 = implied_g_without_nets(g_fit, u_obs, phi_b, kr["kill"], t_c)
                     implied[f"{eff} | phi_b={phi_b} | T_c={t_c} | {reg}"] = round(float(g0), 4)
 
     def run(**over):
@@ -258,7 +234,7 @@ def summarise() -> None:
             out[n] = {"u_obs": round(u_obs, 4),
                       "r0_obs": float(r0_of_use(cv, u_obs, *args)),
                       "r0_at": {str(u): float(r0_of_use(cv, u, *args)) for u in USE_SCENARIOS},
-                      "u_threshold": threshold_use(cv, *args)}
+                      "u_threshold": threshold_use(lambda v: r0_of_use(cv, v, *args), u_obs)}
             # coverage: access needed if use per person with access stays as observed
             # (only meaningful with the MIS 2017 reference, where use and access match)
             ratio = u_obs / (MIS2017["population_with_access"][REGION_OF[n]] / 100)
@@ -270,6 +246,28 @@ def summarise() -> None:
     by_efficacy = {e: run(efficacy=e) for e in EFFICACY}
     variants = {k: run(**v) for k, v in VARIANTS.items()}
 
+    # checks (docs/itn.md, Section 3)
+    fitted = json.loads((ROOT / "results" / "district_fits.json").read_text())["districts"]
+    key = {"main": "climatological_r0", "inv_r_90": "r0_inv_r_90", "inv_r_300": "r0_inv_r_300"}
+    check_fit = max(abs(curves[n, st].rec["r0_fit"] / fitted[n][k] - 1)
+                    for n in names for st, k in key.items())
+    check_ref = max(abs(r0_of_use(curves[n, st], u, u, 0.79, 0.25, 0.45, 3.0, g_fit)
+                        / curves[n, st].rec["r0_fit"] - 1)
+                    for n in names for st in SETTINGS for u in observed_use().values())
+    check_direct, check_inc = 0.0, 0.0
+    kr = EFFICACY[REFERENCE["efficacy"]]
+    for n in names:         # exact periodic R0 of the scenario parameters at u = 0.8
+        th, d, _ = district_theta(n, panel, "main", med)
+        u_obs = observed_use()[REGION_OF[n]]
+        args = (u_obs, REFERENCE["phi_b"], kr["kill"], kr["repel"], REFERENCE["t_c"], g_fit)
+        f_lam, f_alpha, _, g_new = net_factors(0.8, *args)
+        direct = r0(th._replace(lam=th.lam * f_lam, alpha=th.alpha * f_alpha, g=g_new), d)
+        check_direct = max(check_direct, abs(r0_of_use(curves[n, "main"], 0.8, *args)
+                                             / direct - 1))
+    checks = {"r0_grid_vs_district_fits": check_fit,
+              "r0_at_observed_use_vs_fit": check_ref,
+              "r0_scenario_interpolated_vs_direct_u08": check_direct}
+
     # long-run incidence under the reference assumptions and each efficacy scenario
     incidence = {}
     for e, kr in EFFICACY.items():
@@ -280,6 +278,11 @@ def summarise() -> None:
             thj = fm.Theta(*map(jnp.asarray, th))
             base = np.asarray(long_run_incidence(thj, thj, *clim))
             u_obs = observed_use()[REGION_OF[n]]
+            f = net_factors(u_obs, u_obs, REFERENCE["phi_b"], kr["kill"], kr["repel"],
+                            REFERENCE["t_c"], g_fit)
+            same = np.asarray(long_run_incidence(thj, thj._replace(
+                lam=thj.lam * f[0], alpha=thj.alpha * f[1], g=jnp.asarray(f[3])), *clim))
+            check_inc = max(check_inc, abs(same[-1] / base[-1] - 1))
             row = {}
             for u in USE_SCENARIOS:
                 f_lam, f_alpha, _, g_new = net_factors(u, u_obs, REFERENCE["phi_b"], kr["kill"],
@@ -314,6 +317,8 @@ def summarise() -> None:
                         "implied_g_without_nets": implied},
         "simulated": {
             "interpolation_max_relative_error": float(interp_err),
+            "checks_max_relative_error": {**checks, "incidence_at_observed_use_vs_fit":
+                                          check_inc},
             "reference": ref,
             "by_efficacy": by_efficacy,
             "threshold_summary": {**{e: stats(by_efficacy[e], "u_threshold") for e in EFFICACY},
@@ -322,6 +327,7 @@ def summarise() -> None:
             "incidence_ratio": incidence}}
     (ROOT / "results" / "itn_scenarios.json").write_text(json.dumps(out, indent=1))
     print("interpolation error", interp_err)
+    print(json.dumps(out["simulated"]["checks_max_relative_error"], indent=1))
     print(json.dumps(out["simulated"]["threshold_summary"], indent=1))
     figures(names, curves, by_efficacy, variants, incidence, g_fit)
 
@@ -420,6 +426,27 @@ def figures(names, curves, by_efficacy, variants, incidence, g_fit):
         fig.suptitle("Hatched: $R_0$ stays above 1 even at $u$ = 1. Scenarios under stated "
                      "assumptions, not estimates.", fontsize=8)
         pl.save(fig, ROOT / "figures" / "itn_threshold_map.png")
+
+        # README: fitted R0 and the reference scenario side by side
+        fitted = json.loads((ROOT / "results" / "district_fits.json").read_text())["districts"]
+        ref = by_efficacy[REFERENCE["efficacy"]]
+        gdf["r0"] = gdf["name"].map({n: fitted[n]["climatological_r0"] for n in names})
+        gdf["u"] = gdf["name"].map({n: ref[n]["u_threshold"] for n in names})
+        fig, axes = plt.subplots(1, 2, figsize=(6.4, 5.4), constrained_layout=True)
+        gdf.plot(column="r0", ax=axes[0], cmap=pl.SEQ, edgecolor="white", linewidth=0.5,
+                 legend=True, legend_kwds={"label": r"climatological $R_0$", "shrink": 0.6})
+        axes[0].set_title("Fitted $R_0$\n(2005-2023, average climate)", fontsize=9)
+        gdf[gdf["u"].isna()].plot(ax=axes[1], color=pl.SHADE, edgecolor=pl.NEUTRAL,
+                                  linewidth=0.4, hatch="////")
+        gdf[gdf["u"].notna()].plot(column="u", ax=axes[1], cmap=pl.SEQ, vmin=0.5, vmax=1.0,
+                                   edgecolor="white", linewidth=0.5, legend=True,
+                                   legend_kwds={"label": "net use for $R_0$ < 1",
+                                                "shrink": 0.6})
+        axes[1].set_title("Scenario: net use needed for $R_0$ < 1\n(moderate resistance; "
+                          "hatched: not reached)", fontsize=9)
+        for ax in axes:
+            ax.set_axis_off()
+        pl.save(fig, ROOT / "figures" / "readme_maps.png")
 
 
 def main() -> None:

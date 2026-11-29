@@ -1,6 +1,6 @@
 # Insecticide-treated nets: scenarios of use and efficacy
 
-`scripts/22_itn_scenarios.py`, `results/itn_scenarios.json`. This document asks what the
+`src/malaria/itn.py`, `scripts/22_itn_scenarios.py`, `results/itn_scenarios.json`. This document asks what the
 fitted district models imply when the use of insecticide-treated nets (ITNs) changes,
 under stated assumptions about how nets act on mosquitoes. **The results are scenarios
 computed in a model, not causal estimates of the effect of nets, and not health
@@ -22,12 +22,13 @@ Malawi Malaria Indicator Survey 2017 (NMCP and ICF, 2018), key indicators, perce
 National use, population that slept under an ITN the night before: 41.1% in 2012 and
 57.4% in 2017 (MIS 2012 and 2017, as analysed by Tangena et al., 2023).
 
-**Derived quantity (approximate).** Population use by region,
+**Derived quantity: a regional approximation of use.** Population use by region,
 $u_{\text{obs}}$, is taken as the product of the share of households with an ITN and the
 use in those households: 0.566 (North), 0.441 (Central), 0.634 (South). This ignores
 differences in household size; nationally, the product is 0.543 against 0.574 reported
 directly. Every district gets the value of its region. **No district-level ITN data
-are used**: the surveys report regions, and within-region differences are not
+are used**: $u_{\text{obs}}$ is a regional approximation from one survey, not a
+measurement of use in each district, and within-region differences are not
 represented.
 
 These figures distinguish three things that the model keeps apart:
@@ -102,7 +103,16 @@ off-grid checks $8 \times 10^{-7}$). The threshold use $u^*$, the smallest $u$ i
 $[u_{\text{obs}}, 1]$ with $R_0 \lt 1$, is found by bisection. The long-run incidence
 starts from the fitted seasonal state and runs the climatological year 40 times with
 the scenario parameters; the last year is compared with the fitted state (change over
-the last year below 0.05% of the baseline in every case). The full run takes about
+the last year below 0.05% of the baseline in every case).
+
+**Checks** (`results/itn_scenarios.json`, `tests/test_itn.py`). At $u = u_{\text{obs}}$ the
+scenario reproduces the fitted model: $R_0$ agrees with `results/district_fits.json` to
+$7 \times 10^{-7}$ (to $3 \times 10^{-5}$ against the rounded values stored there) and
+the long-run incidence is the fitted one exactly. The periodic $R_0$ is recomputed with
+the modified mortality, which changes the mosquito density, the survival through the
+incubation period and the infectious period: at $u = 0.8$ the $R_0$ computed directly
+from the scenario parameters $(\alpha', \lambda', g')$ agrees with the interpolated
+value to $1.3 \times 10^{-6}$ in all 27 districts. The full run takes about
 10 minutes on two cores, almost all of it for the $R_0$ grid.
 
 ## 4. Results (simulated)
@@ -211,13 +221,18 @@ outside the field range of daily survival 0.68-0.98 (Matthews et al., 2020;
 scenarios give 0.045 to 0.078 per day, inside that range, except moderate resistance
 with $\varphi_B = 0.9$ and $T_c = 2$ days in the South (0.012). Within this model, nets
 that kill half the mosquitoes they meet are not compatible with the death rate fitted
-at the 2017 use. This agrees with the resistance reports, but it may also mean that
-$g$, which is fixed at the Ntcheu calibration, is too low.
+at the 2017 use. **This is not evidence of resistance.** It is a conflict between
+assumptions inside the model, and other explanations fit it as well: $g$, fixed at the
+Ntcheu calibration, may be too low; $\varphi_B$ or the reference use may be lower than
+assumed; or the fitted state may not correspond to the 2017 use. It is consistent with
+the resistance reported for Malawi (Section 2), which comes from entomological studies,
+not from this model.
 
 ## 6. Limits
 
-- Regional, not district, ITN data; one survey year (2017) for the reference state,
-  while the fits cover 2005-2023, when use changed. A district whose use differed from
+- Use is a regional approximation (ownership times use in owning households, MIS
+  2017), not district data; one survey year for the reference state, while the fits
+  cover 2005-2023, when use changed. A district whose use differed from
   its region's would have a different $u^*$.
 - Efficacy is assumed, not estimated, and constant: no decay of insecticide or net
   integrity with time, no PBO or dual-active-ingredient nets, no change of resistance.

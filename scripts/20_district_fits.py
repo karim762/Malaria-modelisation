@@ -78,7 +78,7 @@ def district_model(name: str, panel, inv_r: float | None, medians: dict | None =
     if inv_r is not None:
         fixed["log_inv_r"] = jnp.asarray(np.log(inv_r))
     model = numpyro.handlers.condition(fit.model, fixed)
-    return d, model
+    return d, model, fixed
 
 
 def lbfgs(vg, x, maxiter=3000):
@@ -92,7 +92,7 @@ def fit_district(name, panel, setting, start, rng, medians=None):
     """Posterior mode for one district. `medians` replaces the Ntcheu calibration
     (used by the forecast evaluation, with a calibration on training months)."""
     med = common_medians() if medians is None else medians
-    d, model = district_model(name, panel, SETTINGS[setting], med)
+    d, model, fixed = district_model(name, panel, SETTINGS[setting], med)
     info = initialize_model(jax.random.PRNGKey(0), model, model_args=(d,),
                             init_strategy=init_to_median(num_samples=15))
     z0 = info.param_info.z
@@ -112,14 +112,7 @@ def fit_district(name, panel, setting, start, rng, medians=None):
             break
     z = unravel(jnp.asarray(x))
     vals = constrain_fn(model, (d,), {}, z, return_deterministic=True)
-    # Conditioned sites are not returned by constrain_fn: take them from the
-    # values the model was conditioned on, including 1/r of the setting, so that
-    # lam is computed with the same r as in the fit.
-    cur = {**med, **({"log_inv_r": np.log(SETTINGS[setting])} if SETTINGS[setting] else {})}
-    th = fit.theta_from(*(float(vals[k]) if k in vals else float(cur[k])
-                          for k in ("log_alpha", "log_R_ref", "log_g", "log_inv_r", "D", "beta",
-                                    "log_tau")), d.temp_ref)
-    th = fm.Theta(*(float(v) for v in th))
+    th = fit.theta_at_mode(vals, fixed, d.temp_ref)   # lam with the r of the setting
     r0 = fm.climatological_r0(th, np.asarray(d.clim_days), np.asarray(d.clim_z),
                               np.asarray(d.clim_temp), h=1.0)
     resid = np.asarray(d.log_y - vals["log_m"])[np.asarray(d.mask)]

@@ -72,6 +72,22 @@ def theta_from(log_alpha, log_R_ref, log_g, log_inv_r, D, beta, log_tau, temp_re
     return fm.Theta(alpha=alpha, lam=lam, g=g, r=r, D=D, beta=beta, tau=jnp.exp(log_tau))
 
 
+THETA_SITES = ("log_alpha", "log_R_ref", "log_g", "log_inv_r", "D", "beta", "log_tau")
+
+
+def theta_at_mode(values: dict, fixed: dict, temp_ref) -> fm.Theta:
+    """Theta of a model conditioned on `fixed` (numpyro.handlers.condition), at
+    the free values `values`.
+
+    constrain_fn does not return conditioned sites, so they must come from
+    `fixed`, the values the model was conditioned on. Taking them from anywhere
+    else, e.g. 1/r of the calibration when the model was conditioned on another
+    1/r, gives an emergence rate lam that does not match the fitted model."""
+    v = {**fixed, **{k: values[k] for k in THETA_SITES if k in values}}
+    th = theta_from(*(v[k] for k in THETA_SITES), temp_ref)
+    return fm.Theta(*(float(x) for x in th))
+
+
 def yearly_level(eps, sigma, n_months):
     """Centred random walk over yearly knots, interpolated to months.
 

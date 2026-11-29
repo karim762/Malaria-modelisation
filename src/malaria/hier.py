@@ -103,20 +103,29 @@ def log_median_cases(th, latent, rho, delay, d: fit.Data, substeps: int = fm.SUB
                     in_axes=(0, 0, 0, None, 0))(th, latent, rho, delay, d)
 
 
-def district_values(params, centred=()) -> dict:
+def district_values(params, centred=(), common=()) -> dict:
     """District parameters: theta_i = mu + s * eta_i for the non-centred ones,
-    the sampled values for the centred ones."""
-    nc = [k for k in HYPER if k not in centred]
+    the sampled values for the centred ones, mu for every district for the
+    common ones."""
+    n = params["eps_year"].shape[0]
+    nc = [k for k in HYPER if k not in centred and k not in common]
     out = {k: params[f"mu_{k}"] + params[f"s_{k}"] * params["eta"][:, j]
            for j, k in enumerate(nc)}
-    out.update({k: params["theta"][:, j] for j, k in enumerate(c for c in HYPER if c in centred)})
+    out.update({k: params["theta"][:, j]
+                for j, k in enumerate(k for k in HYPER if k in centred and k not in common)})
+    out.update({k: jnp.full(n, params[f"mu_{k}"]) for k in common})
     return out
 
 
-def predict_log_m(params, d: fit.Data, substeps: int = fm.SUBSTEPS, centred=()):
+def global_sites(common=()) -> list:
+    """Global sample sites; a common district parameter has mu_k but no s_k."""
+    return SHARED + [f"mu_{k}" for k in HYPER] + [f"s_{k}" for k in HYPER if k not in common]
+
+
+def predict_log_m(params, d: fit.Data, substeps: int = fm.SUBSTEPS, centred=(), common=()):
     """Monthly log median reported cases, shape (district, month), from the
     sampled sites (global parameters, eta or theta, eps_year)."""
-    v = district_values(params, centred)
+    v = district_values(params, centred, common)
     n_months = d.z.shape[1]
     u = jax.vmap(fit.yearly_level, in_axes=(0, None, None))(
         params["eps_year"], params["sigma_year"], n_months)
@@ -126,9 +135,11 @@ def predict_log_m(params, d: fit.Data, substeps: int = fm.SUBSTEPS, centred=()):
                             substeps=substeps)
 
 
-def model(p: Panel, substeps: int = fm.SUBSTEPS, centred=()):
+def model(p: Panel, substeps: int = fm.SUBSTEPS, centred=(), common=()):
     """centred: district parameters sampled in centred form,
-    theta_i ~ N(mu, s^2) (site "theta"); the others are non-centred (site "eta")."""
+    theta_i ~ N(mu, s^2) (site "theta"); common: district parameters given one
+    value for all districts (mu_k, with the prior of mu_k, and no s_k); the
+    others are non-centred (site "eta")."""
     d = p.data
     n, n_months = d.z.shape
     prm = {}
@@ -143,9 +154,10 @@ def model(p: Panel, substeps: int = fm.SUBSTEPS, centred=()):
 
     for k, (loc, scale, s_scale) in HYPER.items():
         prm[f"mu_{k}"] = numpyro.sample(f"mu_{k}", dist.Normal(loc, scale))
-        prm[f"s_{k}"] = numpyro.sample(f"s_{k}", dist.HalfNormal(s_scale))
-    nc = [k for k in HYPER if k not in centred]
-    c = [k for k in HYPER if k in centred]
+        if k not in common:
+            prm[f"s_{k}"] = numpyro.sample(f"s_{k}", dist.HalfNormal(s_scale))
+    nc = [k for k in HYPER if k not in centred and k not in common]
+    c = [k for k in HYPER if k in centred and k not in common]
     # one site per form, shape (district, parameter), so that the sampler can
     # use one dense mass-matrix block for each
     if nc:
@@ -159,12 +171,13 @@ def model(p: Panel, substeps: int = fm.SUBSTEPS, centred=()):
     prm["eps_year"] = numpyro.sample(
         "eps_year", dist.Normal(0, 1).expand([n, n_months // 12]).to_event(2))
 
-    v = district_values(prm, centred)
+    v = district_values(prm, centred, common)
     for k in HYPER:
         numpyro.deterministic(k, v[k])
-    log_m = numpyro.deterministic("log_m", predict_log_m(prm, d, substeps, centred))
+    log_m = numpyro.deterministic("log_m", predict_log_m(prm, d, substeps, centred, common))
     resid = d.log_y - log_m
     sigma = jnp.exp(v["log_sigma"])
     ll = jax.vmap(fit.ar1_student_loglik, in_axes=(0, 0, None, 0, None))(
         resid, d.mask, phi, sigma, nu)
+    numpyro.deterministic("log_lik_district", ll)
     numpyro.factor("log_lik", jnp.sum(ll))

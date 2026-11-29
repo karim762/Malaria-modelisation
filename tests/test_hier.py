@@ -72,3 +72,12 @@ def test_centred_and_non_centred_parameters_map_to_districts(panel):
     assert hier.dense_blocks(centred, "merged") == [tuple(hier.GLOBALS) + ("eta", "theta")]
     assert hier.dense_blocks(centred, "blocks") == [tuple(hier.GLOBALS), ("eta",), ("theta",)]
     assert hier.dense_blocks((), "blocks") == [tuple(hier.GLOBALS), ("eta",)]
+
+
+def test_common_parameter_has_one_value_and_no_spread(panel):
+    tr = trace(substitute(seed(hier.model, 3), {"nu_m1": 9.0})).get_trace(
+        panel, substeps=16, common=("log_g",))
+    assert "s_log_g" not in tr
+    assert tr["eta"]["value"].shape == (2, len(hier.HYPER) - 1)
+    np.testing.assert_allclose(tr["log_g"]["value"], tr["mu_log_g"]["value"])
+    assert "s_log_g" not in hier.global_sites(("log_g",))

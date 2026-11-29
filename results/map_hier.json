@@ -1,0 +1,918 @@
+{
+  "runs": {
+    "fixed_A_A": {
+      "variant": "fixed_A",
+      "start": "A",
+      "seconds": 3811,
+      "log_density": -973.165216619674,
+      "iterations_16_then_32": [
+        2384,
+        1960
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.02071972053710613,
+      "alpha": 0.1112423413545581,
+      "inv_r_days": 2.3578391949994217,
+      "D": 114.68610191660892,
+      "delay_days": 20.34374999628837,
+      "sigma_year": null,
+      "phi": 0.618030151688316,
+      "nu": 3.7414766113583573,
+      "log_R_ref_mu_natural": 1.2711592707438495,
+      "log_R_ref_district_range_natural": [
+        1.1007695965201882,
+        1.620495129696039
+      ],
+      "log_g_mu_natural": 3.2307030894448636,
+      "log_g_district_range_natural": [
+        3.2307030894448636,
+        3.2307030894448636
+      ],
+      "beta_mu_natural": 0.07868273574424389,
+      "beta_district_range_natural": [
+        -0.036952443766138904,
+        0.14087264669069988
+      ],
+      "log_tau_mu_natural": 13.504490459183982,
+      "log_tau_district_range_natural": [
+        10.718089411977394,
+        17.306603142419913
+      ],
+      "logit_rho_mu_natural": 0.012928463640567826,
+      "logit_rho_district_range_natural": [
+        0.005658675243204375,
+        0.024412042618732834
+      ],
+      "log_sigma_mu_natural": 0.19037185613470342,
+      "log_sigma_district_range_natural": [
+        0.12197549884081184,
+        0.2679015608691254
+      ],
+      "log_lik": -242.4998402881441
+    },
+    "fixed_B_B": {
+      "variant": "fixed_B",
+      "start": "B",
+      "seconds": 636,
+      "log_density": -1036.1495777920964,
+      "iterations_16_then_32": [
+        767,
+        290
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.0008919964947218099,
+      "alpha": 0.10286854047372626,
+      "inv_r_days": 56.25209527596705,
+      "D": 112.8067476370112,
+      "delay_days": 23.383383794460624,
+      "sigma_year": null,
+      "phi": 0.6688433651720964,
+      "nu": 3.797300037618692,
+      "log_R_ref_mu_natural": 2.7662397964060403,
+      "log_R_ref_district_range_natural": [
+        1.6608451681207956,
+        9.274120449057202
+      ],
+      "log_g_mu_natural": 0.2962903986675166,
+      "log_g_district_range_natural": [
+        0.2962903986675166,
+        0.2962903986675166
+      ],
+      "beta_mu_natural": 0.4054875202251803,
+      "beta_district_range_natural": [
+        -0.0522607790542407,
+        0.8636104454151683
+      ],
+      "log_tau_mu_natural": 16.261395918461496,
+      "log_tau_district_range_natural": [
+        7.219320228777071,
+        48.63690994229433
+      ],
+      "logit_rho_mu_natural": 0.10639060118541957,
+      "logit_rho_district_range_natural": [
+        0.04386046620791104,
+        0.19793271163378368
+      ],
+      "log_sigma_mu_natural": 0.19268225877040351,
+      "log_sigma_district_range_natural": [
+        0.12355836938699598,
+        0.26315550270674004
+      ],
+      "log_lik": -288.7207084016574
+    },
+    "fixed_B_prior": {
+      "variant": "fixed_B",
+      "start": "prior",
+      "seconds": 644,
+      "log_density": -1036.1500218814099,
+      "iterations_16_then_32": [
+        795,
+        1
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.9109190260218059,
+      "alpha": 0.10282676082530418,
+      "inv_r_days": 56.276357195201626,
+      "D": 112.81505671716536,
+      "delay_days": 23.389005790385266,
+      "sigma_year": null,
+      "phi": 0.6689171280221686,
+      "nu": 3.7972642652059685,
+      "log_R_ref_mu_natural": 2.767384435015787,
+      "log_R_ref_district_range_natural": [
+        1.6611339204372182,
+        9.269520358103607
+      ],
+      "log_g_mu_natural": 0.29623045294241096,
+      "log_g_district_range_natural": [
+        0.29623045294241096,
+        0.29623045294241096
+      ],
+      "beta_mu_natural": 0.4056833734223584,
+      "beta_district_range_natural": [
+        -0.05218452260471135,
+        0.8637109974415671
+      ],
+      "log_tau_mu_natural": 16.24745556057134,
+      "log_tau_district_range_natural": [
+        7.208695911465094,
+        48.57795942206666
+      ],
+      "logit_rho_mu_natural": 0.10640531055972699,
+      "logit_rho_district_range_natural": [
+        0.043870531274664316,
+        0.19797511277449495
+      ],
+      "log_sigma_mu_natural": 0.19268117558442485,
+      "log_sigma_district_range_natural": [
+        0.12355877742103151,
+        0.26315622073692274
+      ],
+      "log_lik": -288.7155164926013
+    },
+    "g_common_A": {
+      "variant": "g_common",
+      "start": "A",
+      "seconds": 1375,
+      "log_density": -756.9395508234467,
+      "iterations_16_then_32": [
+        1174,
+        337
+      ],
+      "message": "ABNORMAL: ",
+      "grad_max": 0.08025549954284303,
+      "alpha": 0.5117975941251515,
+      "inv_r_days": 262.5282093179892,
+      "D": 118.89971507797661,
+      "delay_days": 15.500000001803759,
+      "sigma_year": 2.7300100815891986,
+      "phi": 0.5877209789455844,
+      "nu": 3.527323979018963,
+      "log_R_ref_mu_natural": 15.608817862504297,
+      "log_R_ref_district_range_natural": [
+        4.502393961303985,
+        150.02177516244257
+      ],
+      "s_log_R_ref": 1.8465691607212606,
+      "log_g_mu_natural": 0.12203896975542362,
+      "log_g_district_range_natural": [
+        0.12203896975542362,
+        0.12203896975542362
+      ],
+      "beta_mu_natural": 0.5552444737672954,
+      "beta_district_range_natural": [
+        -0.2910496395387392,
+        1.8697083009821247
+      ],
+      "s_beta": 0.8000805128509306,
+      "log_tau_mu_natural": 26.691537948945275,
+      "log_tau_district_range_natural": [
+        5.036288625937134,
+        215.95477588473454
+      ],
+      "s_log_tau": 1.2287038709697198,
+      "logit_rho_mu_natural": 0.3872368873225987,
+      "logit_rho_district_range_natural": [
+        0.1708755376803326,
+        0.8197020660452911
+      ],
+      "s_logit_rho": 1.380735549980779,
+      "log_sigma_mu_natural": 0.1807636331778068,
+      "log_sigma_district_range_natural": [
+        0.11075802784384846,
+        0.25962932687940105
+      ],
+      "s_log_sigma": 0.5488450746101436,
+      "log_lik": -32.32229693126607
+    },
+    "g_common_B": {
+      "variant": "g_common",
+      "start": "B",
+      "seconds": 930,
+      "log_density": -751.067410981246,
+      "iterations_16_then_32": [
+        756,
+        268
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.028450129690233843,
+      "alpha": 0.5317950151364479,
+      "inv_r_days": 290.56297427072485,
+      "D": 118.47899626937924,
+      "delay_days": 15.406250020167258,
+      "sigma_year": 2.6693437265468622,
+      "phi": 0.5739787188791401,
+      "nu": 3.5569097733700943,
+      "log_R_ref_mu_natural": 14.458304010119054,
+      "log_R_ref_district_range_natural": [
+        4.690336568813771,
+        60.64930618799205
+      ],
+      "s_log_R_ref": 1.6178060960090053,
+      "log_g_mu_natural": 0.12195727135762478,
+      "log_g_district_range_natural": [
+        0.12195727135762478,
+        0.12195727135762478
+      ],
+      "beta_mu_natural": 0.5468249801270291,
+      "beta_district_range_natural": [
+        -0.08299738938652179,
+        1.8315252203521666
+      ],
+      "s_beta": 0.7707037255895426,
+      "log_tau_mu_natural": 28.260599016861622,
+      "log_tau_district_range_natural": [
+        5.752338869131742,
+        209.76931425729967
+      ],
+      "s_log_tau": 1.1964102849465954,
+      "logit_rho_mu_natural": 0.4325552071268688,
+      "logit_rho_district_range_natural": [
+        0.18837703589161814,
+        0.8694533720031932
+      ],
+      "s_logit_rho": 1.4412193208726236,
+      "log_sigma_mu_natural": 0.1812025065902908,
+      "log_sigma_district_range_natural": [
+        0.11109352825874018,
+        0.26068520923288674
+      ],
+      "s_log_sigma": 0.5491891699537231,
+      "log_lik": -31.318871672554128
+    },
+    "g_common_centred_B": {
+      "variant": "g_common_centred",
+      "start": "B",
+      "seconds": 1263,
+      "log_density": -662.5852144207545,
+      "iterations_16_then_32": [
+        887,
+        500
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.01295674349699738,
+      "alpha": 0.2635815235177878,
+      "inv_r_days": 223.79209457320255,
+      "D": 118.58800159558251,
+      "delay_days": 16.31250037886568,
+      "sigma_year": 2.6653608156469235,
+      "phi": 0.5793973497467393,
+      "nu": 3.581851987433272,
+      "log_R_ref_mu_natural": 7.16168430225487,
+      "log_R_ref_district_range_natural": [
+        3.1959265948793596,
+        17.122392438469692
+      ],
+      "s_log_R_ref": 0.3515612515013082,
+      "log_g_mu_natural": 0.15053254658250298,
+      "log_g_district_range_natural": [
+        0.15053254658250298,
+        0.15053254658250298
+      ],
+      "beta_mu_natural": 0.4865800235014892,
+      "beta_district_range_natural": [
+        -0.06568666575496289,
+        0.9618528852757567
+      ],
+      "s_beta": 0.19993817548892617,
+      "log_tau_mu_natural": 31.418122646869605,
+      "log_tau_district_range_natural": [
+        8.926638056583371,
+        116.4096208296071
+      ],
+      "s_log_tau": 0.6080009161613662,
+      "logit_rho_mu_natural": 0.33666928639141114,
+      "logit_rho_district_range_natural": [
+        0.15147823586858836,
+        0.6108903959458838
+      ],
+      "s_logit_rho": 0.49443007315306936,
+      "log_sigma_mu_natural": 0.18193564580388202,
+      "log_sigma_district_range_natural": [
+        0.12518870987432337,
+        0.24274608202866332
+      ],
+      "s_log_sigma": 0.12832572187227606,
+      "log_lik": -64.82021963658391
+    },
+    "g_common_prior": {
+      "variant": "g_common",
+      "start": "prior",
+      "seconds": 1038,
+      "log_density": -750.2456284839069,
+      "iterations_16_then_32": [
+        939,
+        299
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.0006360528931135719,
+      "alpha": 0.50454906287195,
+      "inv_r_days": 298.1389405795466,
+      "D": 118.3567685647435,
+      "delay_days": 15.360492421036733,
+      "sigma_year": 2.652953970697011,
+      "phi": 0.5735566539429964,
+      "nu": 3.547833597486326,
+      "log_R_ref_mu_natural": 13.851428322553664,
+      "log_R_ref_district_range_natural": [
+        4.546019828519056,
+        58.53913198519789
+      ],
+      "s_log_R_ref": 1.6111918210259843,
+      "log_g_mu_natural": 0.12335818051890704,
+      "log_g_district_range_natural": [
+        0.12335818051890704,
+        0.12335818051890704
+      ],
+      "beta_mu_natural": 0.5451309112267254,
+      "beta_district_range_natural": [
+        -0.08290864883419102,
+        1.82729791092365
+      ],
+      "s_beta": 0.7697173964446394,
+      "log_tau_mu_natural": 28.228960916963107,
+      "log_tau_district_range_natural": [
+        5.822309729483606,
+        208.84712019748522
+      ],
+      "s_log_tau": 1.1987471207164049,
+      "logit_rho_mu_natural": 0.4425494418815872,
+      "logit_rho_district_range_natural": [
+        0.1931532948144908,
+        0.880298470283928
+      ],
+      "s_logit_rho": 1.4562003424604644,
+      "log_sigma_mu_natural": 0.18106811213552082,
+      "log_sigma_district_range_natural": [
+        0.11100264013415008,
+        0.2607341845890661
+      ],
+      "s_log_sigma": 0.548958504093991,
+      "log_lik": -31.403492011566378
+    },
+    "g_district_A": {
+      "variant": "g_district",
+      "start": "A",
+      "seconds": 1224,
+      "log_density": -773.3527698867315,
+      "iterations_16_then_32": [
+        1084,
+        398
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.00021445633377756347,
+      "alpha": 0.5912255054521041,
+      "inv_r_days": 254.64801116397476,
+      "D": 120.47321696508943,
+      "delay_days": 13.576111757471539,
+      "sigma_year": 2.730041036880399,
+      "phi": 0.5880133235892326,
+      "nu": 3.590736453053656,
+      "log_R_ref_mu_natural": 22.895105236350535,
+      "log_R_ref_district_range_natural": [
+        4.41724854495424,
+        263.7851524532774
+      ],
+      "s_log_R_ref": 1.9325146794002026,
+      "log_g_mu_natural": 0.08692904587430755,
+      "log_g_district_range_natural": [
+        0.006505051738840917,
+        0.46442597674828345
+      ],
+      "s_log_g": 1.0901253162655171,
+      "beta_mu_natural": 0.5266678809868086,
+      "beta_district_range_natural": [
+        -0.2821952171748875,
+        1.2029736096026458
+      ],
+      "s_beta": 0.722183872691069,
+      "log_tau_mu_natural": 18.669437770847555,
+      "log_tau_district_range_natural": [
+        6.294117032189202,
+        105.14604816635661
+      ],
+      "s_log_tau": 1.0816411434383257,
+      "logit_rho_mu_natural": 0.38129845118169703,
+      "logit_rho_district_range_natural": [
+        0.16595890538888294,
+        0.8125276688040178
+      ],
+      "s_logit_rho": 1.3773453714871637,
+      "log_sigma_mu_natural": 0.18102829098512144,
+      "log_sigma_district_range_natural": [
+        0.11086310153293458,
+        0.25982780969739233
+      ],
+      "s_log_sigma": 0.5493932257684727,
+      "log_lik": -10.493967775990278
+    },
+    "g_district_B": {
+      "variant": "g_district",
+      "start": "B",
+      "seconds": 1058,
+      "log_density": -769.6275536463764,
+      "iterations_16_then_32": [
+        857,
+        316
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.017040846258450853,
+      "alpha": 0.38889662596146674,
+      "inv_r_days": 297.82934095873895,
+      "D": 123.57473171952881,
+      "delay_days": 14.531250001766887,
+      "sigma_year": 2.656879126981952,
+      "phi": 0.5768368598525646,
+      "nu": 3.5588137334032406,
+      "log_R_ref_mu_natural": 12.299243992287865,
+      "log_R_ref_district_range_natural": [
+        3.8110385910260103,
+        52.59114849256082
+      ],
+      "s_log_R_ref": 1.6154647788661185,
+      "log_g_mu_natural": 0.12027631609113351,
+      "log_g_district_range_natural": [
+        0.05712670974002725,
+        0.2703124099791372
+      ],
+      "s_log_g": 0.6862059271994128,
+      "beta_mu_natural": 0.5472323944154218,
+      "beta_district_range_natural": [
+        -0.08323719660498674,
+        1.964752459715931
+      ],
+      "s_beta": 0.7888431275436253,
+      "log_tau_mu_natural": 27.45446456118902,
+      "log_tau_district_range_natural": [
+        7.96608989734405,
+        215.739415111118
+      ],
+      "s_log_tau": 1.1710202503204084,
+      "logit_rho_mu_natural": 0.4405065359064052,
+      "logit_rho_district_range_natural": [
+        0.19288639094720103,
+        0.8780080987965571
+      ],
+      "s_logit_rho": 1.45256821287068,
+      "log_sigma_mu_natural": 0.18089814791647135,
+      "log_sigma_district_range_natural": [
+        0.11092741309019229,
+        0.25989880833941204
+      ],
+      "s_log_sigma": 0.549446650468843,
+      "log_lik": -20.888517160640948
+    },
+    "g_district_prior": {
+      "variant": "g_district",
+      "start": "prior",
+      "seconds": 1200,
+      "log_density": -766.8499730540274,
+      "iterations_16_then_32": [
+        905,
+        489
+      ],
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "grad_max": 0.0007959830695679324,
+      "alpha": 0.29695084328569016,
+      "inv_r_days": 304.73835434821467,
+      "D": 124.5098926113539,
+      "delay_days": 14.192638490987143,
+      "sigma_year": 2.652705839992474,
+      "phi": 0.5809815831052607,
+      "nu": 3.55777841584493,
+      "log_R_ref_mu_natural": 10.779280985494495,
+      "log_R_ref_district_range_natural": [
+        3.25168511664438,
+        44.060527860091874
+      ],
+      "s_log_R_ref": 1.6355884086075223,
+      "log_g_mu_natural": 0.1299281610956592,
+      "log_g_district_range_natural": [
+        0.05596520506876361,
+        0.4019144798509919
+      ],
+      "s_log_g": 0.7914164254092443,
+      "beta_mu_natural": 0.5389583277528495,
+      "beta_district_range_natural": [
+        -0.2676588952520469,
+        1.981072073872828
+      ],
+      "s_beta": 0.8037199858138535,
+      "log_tau_mu_natural": 25.576732483846882,
+      "log_tau_district_range_natural": [
+        6.209338044354479,
+        218.41493968869707
+      ],
+      "s_log_tau": 1.201137327189142,
+      "logit_rho_mu_natural": 0.4429205001146016,
+      "logit_rho_district_range_natural": [
+        0.197264364717254,
+        0.8841896645145689
+      ],
+      "s_logit_rho": 1.439778263094809,
+      "log_sigma_mu_natural": 0.18072077845034554,
+      "log_sigma_district_range_natural": [
+        0.11064468004125165,
+        0.26004387032930365
+      ],
+      "s_log_sigma": 0.5495235664159778,
+      "log_lik": -15.951352520316227
+    }
+  },
+  "variants": {
+    "fixed_A": {
+      "best_start": "A",
+      "log_density_by_start": {
+        "A": -973.17
+      },
+      "spreads_at_best": {},
+      "pilot_posterior_medians_A_B": {
+        "s_log_R_ref": {
+          "A": 0.589,
+          "B": 0.755
+        },
+        "s_log_g": {
+          "A": 0.547,
+          "B": 0.195
+        },
+        "s_beta": {
+          "A": 0.604,
+          "B": 0.21
+        },
+        "s_log_tau": {
+          "A": 0.19,
+          "B": 0.568
+        },
+        "s_logit_rho": {
+          "A": 0.257,
+          "B": 0.335
+        },
+        "s_log_sigma": {
+          "A": 0.245,
+          "B": 0.24
+        }
+      },
+      "prior_medians": {
+        "s_log_R_ref": 0.506,
+        "s_log_g": 0.169,
+        "s_beta": 0.202,
+        "s_log_tau": 0.202,
+        "s_logit_rho": 0.337,
+        "s_log_sigma": 0.202
+      },
+      "climatological_r0": {
+        "Balaka": null,
+        "Blantyre": null,
+        "Chikwawa": null,
+        "Chiradzulu": null,
+        "Chitipa": null,
+        "Dedza": null,
+        "Dowa": null,
+        "Karonga": null,
+        "Kasungu": null,
+        "Lilongwe": null,
+        "Machinga": null,
+        "Mangochi": null,
+        "Mchinji": null,
+        "Mulanje": null,
+        "Mwanza": null,
+        "Mzimba": null,
+        "Neno": null,
+        "NkhataBay": null,
+        "Nkhotakota": null,
+        "Nsanje": null,
+        "Ntcheu": null,
+        "Ntchisi": null,
+        "Phalombe": null,
+        "Rumphi": null,
+        "Salima": null,
+        "Thyolo": null,
+        "Zomba": null
+      }
+    },
+    "fixed_B": {
+      "best_start": "B",
+      "log_density_by_start": {
+        "B": -1036.15,
+        "prior": -1036.15
+      },
+      "spreads_at_best": {},
+      "pilot_posterior_medians_A_B": {
+        "s_log_R_ref": {
+          "A": 0.589,
+          "B": 0.755
+        },
+        "s_log_g": {
+          "A": 0.547,
+          "B": 0.195
+        },
+        "s_beta": {
+          "A": 0.604,
+          "B": 0.21
+        },
+        "s_log_tau": {
+          "A": 0.19,
+          "B": 0.568
+        },
+        "s_logit_rho": {
+          "A": 0.257,
+          "B": 0.335
+        },
+        "s_log_sigma": {
+          "A": 0.245,
+          "B": 0.24
+        }
+      },
+      "prior_medians": {
+        "s_log_R_ref": 0.506,
+        "s_log_g": 0.169,
+        "s_beta": 0.202,
+        "s_log_tau": 0.202,
+        "s_logit_rho": 0.337,
+        "s_log_sigma": 0.202
+      },
+      "climatological_r0": {
+        "Balaka": 1.44,
+        "Blantyre": 1.595,
+        "Chikwawa": 1.477,
+        "Chiradzulu": 1.334,
+        "Chitipa": 3.402,
+        "Dedza": 2.019,
+        "Dowa": 1.578,
+        "Karonga": 1.363,
+        "Kasungu": 1.324,
+        "Lilongwe": 2.241,
+        "Machinga": 1.546,
+        "Mangochi": 1.384,
+        "Mchinji": 1.593,
+        "Mulanje": 1.89,
+        "Mwanza": 1.494,
+        "Mzimba": 1.549,
+        "Neno": 1.957,
+        "NkhataBay": 1.999,
+        "Nkhotakota": 1.506,
+        "Nsanje": 1.309,
+        "Ntcheu": 1.584,
+        "Ntchisi": 2.032,
+        "Phalombe": 1.578,
+        "Rumphi": 3.069,
+        "Salima": 1.429,
+        "Thyolo": 1.357,
+        "Zomba": 2.045
+      }
+    },
+    "g_common": {
+      "best_start": "prior",
+      "log_density_by_start": {
+        "A": -756.94,
+        "B": -751.07,
+        "prior": -750.25
+      },
+      "spreads_at_best": {
+        "s_log_R_ref": 1.611,
+        "s_beta": 0.77,
+        "s_log_tau": 1.199,
+        "s_logit_rho": 1.456,
+        "s_log_sigma": 0.549
+      },
+      "pilot_posterior_medians_A_B": {
+        "s_log_R_ref": {
+          "A": 0.589,
+          "B": 0.755
+        },
+        "s_log_g": {
+          "A": 0.547,
+          "B": 0.195
+        },
+        "s_beta": {
+          "A": 0.604,
+          "B": 0.21
+        },
+        "s_log_tau": {
+          "A": 0.19,
+          "B": 0.568
+        },
+        "s_logit_rho": {
+          "A": 0.257,
+          "B": 0.335
+        },
+        "s_log_sigma": {
+          "A": 0.245,
+          "B": 0.24
+        }
+      },
+      "prior_medians": {
+        "s_log_R_ref": 0.506,
+        "s_log_g": 0.169,
+        "s_beta": 0.202,
+        "s_log_tau": 0.202,
+        "s_logit_rho": 0.337,
+        "s_log_sigma": 0.202
+      },
+      "climatological_r0": {
+        "Balaka": 4.153,
+        "Blantyre": 3.816,
+        "Chikwawa": 3.599,
+        "Chiradzulu": 2.29,
+        "Chitipa": 6.181,
+        "Dedza": 3.791,
+        "Dowa": 4.436,
+        "Karonga": 2.87,
+        "Kasungu": 2.516,
+        "Lilongwe": 8.132,
+        "Machinga": 3.665,
+        "Mangochi": 3.289,
+        "Mchinji": 3.327,
+        "Mulanje": 4.323,
+        "Mwanza": 3.476,
+        "Mzimba": 5.304,
+        "Neno": 3.061,
+        "NkhataBay": 5.85,
+        "Nkhotakota": 3.26,
+        "Nsanje": 3.396,
+        "Ntcheu": 3.973,
+        "Ntchisi": 3.859,
+        "Phalombe": 3.373,
+        "Rumphi": 6.329,
+        "Salima": 2.327,
+        "Thyolo": 2.574,
+        "Zomba": 4.103
+      }
+    },
+    "g_common_centred": {
+      "best_start": "B",
+      "log_density_by_start": {
+        "B": -662.59
+      },
+      "spreads_at_best": {
+        "s_log_R_ref": 0.352,
+        "s_beta": 0.2,
+        "s_log_tau": 0.608,
+        "s_logit_rho": 0.494,
+        "s_log_sigma": 0.128
+      },
+      "pilot_posterior_medians_A_B": {
+        "s_log_R_ref": {
+          "A": 0.589,
+          "B": 0.755
+        },
+        "s_log_g": {
+          "A": 0.547,
+          "B": 0.195
+        },
+        "s_beta": {
+          "A": 0.604,
+          "B": 0.21
+        },
+        "s_log_tau": {
+          "A": 0.19,
+          "B": 0.568
+        },
+        "s_logit_rho": {
+          "A": 0.257,
+          "B": 0.335
+        },
+        "s_log_sigma": {
+          "A": 0.245,
+          "B": 0.24
+        }
+      },
+      "prior_medians": {
+        "s_log_R_ref": 0.506,
+        "s_log_g": 0.169,
+        "s_beta": 0.202,
+        "s_log_tau": 0.202,
+        "s_logit_rho": 0.337,
+        "s_log_sigma": 0.202
+      },
+      "climatological_r0": {
+        "Balaka": 2.518,
+        "Blantyre": 2.743,
+        "Chikwawa": 2.437,
+        "Chiradzulu": 1.917,
+        "Chitipa": 3.785,
+        "Dedza": 2.959,
+        "Dowa": 2.965,
+        "Karonga": 2.435,
+        "Kasungu": 2.118,
+        "Lilongwe": 4.347,
+        "Machinga": 2.611,
+        "Mangochi": 2.459,
+        "Mchinji": 2.556,
+        "Mulanje": 3.002,
+        "Mwanza": 2.701,
+        "Mzimba": 3.22,
+        "Neno": 2.732,
+        "NkhataBay": 3.624,
+        "Nkhotakota": 2.642,
+        "Nsanje": 2.439,
+        "Ntcheu": 2.728,
+        "Ntchisi": 3.33,
+        "Phalombe": 2.524,
+        "Rumphi": 3.169,
+        "Salima": 2.628,
+        "Thyolo": 2.181,
+        "Zomba": 2.861
+      }
+    },
+    "g_district": {
+      "best_start": "prior",
+      "log_density_by_start": {
+        "A": -773.35,
+        "B": -769.63,
+        "prior": -766.85
+      },
+      "spreads_at_best": {
+        "s_log_R_ref": 1.636,
+        "s_log_g": 0.791,
+        "s_beta": 0.804,
+        "s_log_tau": 1.201,
+        "s_logit_rho": 1.44,
+        "s_log_sigma": 0.55
+      },
+      "pilot_posterior_medians_A_B": {
+        "s_log_R_ref": {
+          "A": 0.589,
+          "B": 0.755
+        },
+        "s_log_g": {
+          "A": 0.547,
+          "B": 0.195
+        },
+        "s_beta": {
+          "A": 0.604,
+          "B": 0.21
+        },
+        "s_log_tau": {
+          "A": 0.19,
+          "B": 0.568
+        },
+        "s_logit_rho": {
+          "A": 0.257,
+          "B": 0.335
+        },
+        "s_log_sigma": {
+          "A": 0.245,
+          "B": 0.24
+        }
+      },
+      "prior_medians": {
+        "s_log_R_ref": 0.506,
+        "s_log_g": 0.169,
+        "s_beta": 0.202,
+        "s_log_tau": 0.202,
+        "s_logit_rho": 0.337,
+        "s_log_sigma": 0.202
+      },
+      "climatological_r0": {
+        "Balaka": 3.181,
+        "Blantyre": 3.216,
+        "Chikwawa": 2.612,
+        "Chiradzulu": 2.297,
+        "Chitipa": 5.942,
+        "Dedza": 3.034,
+        "Dowa": 3.82,
+        "Karonga": 2.369,
+        "Kasungu": 2.422,
+        "Lilongwe": 7.057,
+        "Machinga": 3.057,
+        "Mangochi": 2.771,
+        "Mchinji": 3.062,
+        "Mulanje": 4.405,
+        "Mwanza": 3.694,
+        "Mzimba": 4.102,
+        "Neno": 2.663,
+        "NkhataBay": 3.416,
+        "Nkhotakota": 5.01,
+        "Nsanje": 2.933,
+        "Ntcheu": 3.66,
+        "Ntchisi": 2.813,
+        "Phalombe": 3.271,
+        "Rumphi": 4.895,
+        "Salima": 1.822,
+        "Thyolo": 2.119,
+        "Zomba": 4.78
+      }
+    }
+  }
+}

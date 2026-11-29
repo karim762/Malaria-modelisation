@@ -52,16 +52,19 @@ def load_census(data_dir: Path = DATA_DIR) -> pd.DataFrame:
     return c.groupby("district")[list(CENSUS_DATES)].sum()
 
 
-def census_population(dates: pd.Series, names: pd.Series,
-                      data_dir: Path = DATA_DIR) -> np.ndarray:
+def census_population(dates: pd.Series, names: pd.Series, data_dir: Path = DATA_DIR,
+                      anchors: tuple = tuple(CENSUS_DATES)) -> np.ndarray:
     """Population at each date, log-linear between census anchors.
 
-    Before 2008 the 2008-2018 growth rate is extrapolated backwards: the 1998
-    district figures do not add up to the 1998 national total, because Neno
-    was split from Mwanza after that census.
+    Before the first anchor the growth rate between the first two is extrapolated
+    backwards (the 1998 district figures do not add up to the 1998 national
+    total, because Neno was split from Mwanza after that census); after the last
+    anchor the growth rate between the last two is extrapolated forwards.
+    `anchors` selects the anchors, e.g. ("census_2008", "census_2018") for what
+    was known before the 2023 projection was published.
     """
-    census = load_census(data_dir)
-    t_anchor = np.array([pd.Timestamp(d).toordinal() for d in CENSUS_DATES.values()],
+    census = load_census(data_dir)[list(anchors)]
+    t_anchor = np.array([pd.Timestamp(CENSUS_DATES[a]).toordinal() for a in anchors],
                         dtype=float)
     t = np.array([d.toordinal() for d in dates + pd.Timedelta(days=14)], dtype=float)
     out = np.empty(len(t))
@@ -69,13 +72,13 @@ def census_population(dates: pd.Series, names: pd.Series,
         k = (names == name).to_numpy()
         logp = np.log(census.loc[name].to_numpy(dtype=float))
         slope0 = (logp[1] - logp[0]) / (t_anchor[1] - t_anchor[0])
+        slope1 = (logp[-1] - logp[-2]) / (t_anchor[-1] - t_anchor[-2])
         tk = t[k]
         val = np.interp(tk, t_anchor, logp)
         early = tk < t_anchor[0]
         val[early] = logp[0] + slope0 * (tk[early] - t_anchor[0])
         late = tk > t_anchor[-1]
-        slope1 = (logp[2] - logp[1]) / (t_anchor[2] - t_anchor[1])
-        val[late] = logp[2] + slope1 * (tk[late] - t_anchor[2])
+        val[late] = logp[-1] + slope1 * (tk[late] - t_anchor[-1])
         out[k] = np.exp(val)
     return out
 

@@ -70,10 +70,10 @@ def common_medians() -> dict:
     return json.loads(MEDIANS.read_text())["medians"]
 
 
-def district_model(name: str, panel, inv_r: float | None):
+def district_model(name: str, panel, inv_r: float | None, medians: dict | None = None):
     inp = district_inputs(panel, name, lag=0)
     d = fit.make_data(inp, constant_temperature=True)
-    med = common_medians()
+    med = common_medians() if medians is None else medians
     fixed = {k: jnp.asarray(v) for k, v in med.items()}
     if inv_r is not None:
         fixed["log_inv_r"] = jnp.asarray(np.log(inv_r))
@@ -88,8 +88,11 @@ def lbfgs(vg, x, maxiter=3000):
     return r
 
 
-def fit_district(name, panel, setting, start, rng):
-    d, model = district_model(name, panel, SETTINGS[setting])
+def fit_district(name, panel, setting, start, rng, medians=None):
+    """Posterior mode for one district. `medians` replaces the Ntcheu calibration
+    (used by the forecast evaluation, with a calibration on training months)."""
+    med = common_medians() if medians is None else medians
+    d, model = district_model(name, panel, SETTINGS[setting], med)
     info = initialize_model(jax.random.PRNGKey(0), model, model_args=(d,),
                             init_strategy=init_to_median(num_samples=15))
     z0 = info.param_info.z
@@ -109,7 +112,7 @@ def fit_district(name, panel, setting, start, rng):
             break
     z = unravel(jnp.asarray(x))
     vals = constrain_fn(model, (d,), {}, z, return_deterministic=True)
-    th = fit.theta_from(*(float(vals[k]) if k in vals else float(common_medians()[k])
+    th = fit.theta_from(*(float(vals[k]) if k in vals else float(med[k])
                           for k in ("log_alpha", "log_R_ref", "log_g", "log_inv_r", "D", "beta",
                                     "log_tau")), d.temp_ref)
     if SETTINGS[setting] is not None:
@@ -125,7 +128,10 @@ def fit_district(name, panel, setting, start, rng):
             "tau_days": float(np.exp(vals["log_tau"])),
             "rho": float(1 / (1 + np.exp(-vals["logit_rho"]))), "sigma": float(vals["sigma"]),
             "climatological_r0": float(r0), "rmse_log": float(np.sqrt(np.mean(resid ** 2))),
-            "log_m": np.asarray(vals["log_m"]).round(5).tolist()}
+            "log_m": np.asarray(vals["log_m"]).round(5).tolist(),
+            "params": {"eps_year": np.asarray(vals["eps_year"]).tolist(),
+                       **{k: float(vals[k]) for k in ("log_R_ref", "beta", "log_tau",
+                                                      "logit_rho", "sigma")}}}
 
 
 def run(part: int, of: int) -> None:

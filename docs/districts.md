@@ -117,5 +117,5 @@ GADM 4.1, not redistributed.)
 - The incubation period uses each district's mean temperature; temperature does not
   vary through the year in this version (`docs/inference.md`, Section 10).
 - The calibration uses all months of Ntcheu. A forecast evaluation must not use it as
-  is: the common parameters would carry information from the test months
-  (`docs/hierarchical.md`, Section 5).
+  is: the common parameters would carry information from the test months. The
+  evaluation in `docs/forecasting.md` recalibrates them at each origin.

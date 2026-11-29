@@ -213,6 +213,8 @@ in double precision; the Metal plugin for Apple GPUs does not support float64.
 
 ## 5. Chronological validation: what must not leak
 
+Carried out with the district fits in `docs/forecasting.md`.
+
 The next step fits the model on data up to an origin month and forecasts the
 following 1-12 months. Everything the forecast uses must be known at the origin:
 

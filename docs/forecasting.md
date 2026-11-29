@@ -88,13 +88,18 @@ in 22% of the 108 cases against SARIMA and in 60% against the seasonal naive for
   origin; the model is better than the seasonal naive forecast overall and at most
   horizons, but not at 8 and 12 months (equal at 10), nor in 2021.
 - **The model's predictive distribution is too narrow**: 56% of observations fall in
-  its 80% intervals. This was expected: parameters and calibration are fixed, and only
-  the future yearly levels and the residuals are random. SARIMA's Gaussian intervals
-  cover 70%, also short of 80%.
+  its 80% intervals. Part of this was expected: parameters and calibration are fixed,
+  and only the future yearly levels and the residuals are random. Part may also come
+  from the specification itself (a single transmission class without immunity,
+  rainfall as the only seasonal driver, AR(1) residuals), which no change of interval
+  width would correct. SARIMA's Gaussian intervals cover 70%, also short of 80%.
 - **Observed rainfall does not improve the forecasts** (CRPS 0.362 against 0.356): the
   model's month-to-month variations are driven by the seasonal cycle more than by the
   rainfall anomaly of the year. Within this model, knowing the year's rainfall in
-  advance would not help forecast cases.
+  advance would not help forecast cases. This is a statement about the model, not
+  about malaria: it does not show that rainfall anomalies have no effect on
+  transmission in reality, only that this model, with rainfall entering through
+  one breeding-site index, does not turn them into better forecasts.
 
 ## 4. What this evaluation does and does not show
 
@@ -112,6 +117,17 @@ in 22% of the 108 cases against SARIMA and in 60% against the seasonal naive for
 - No information after the origin is used, including the population denominator;
   the leak-prone steps are listed in Section 1.
 
+
+## 5. Perspectives for a second version
+
+- Full NUTS inference of the hierarchical model on the 27 districts
+  (`docs/hierarchical.md`), which would also carry parameter uncertainty into the
+  forecasts.
+- Further climate and health covariates (seasonal temperature, vegetation, treatment
+  access, vector control history).
+- A hybrid model: the mechanistic model for transmission, with a SARIMA-type
+  component for the temporal structure it leaves in the residuals.
+- Spatial dependence between neighbouring districts.
 
 ## References
 
